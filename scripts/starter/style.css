@@ -1,0 +1,27 @@
+/* Start every rule with .nt-__ID__ or .__ID__- so it cannot change another template.
+   --a is the main colour, --ai is the text colour that is readable on it. */
+.nt-__ID__ { background: #f3f5fb; color: #10131c; font-family: "Bricolage Grotesque", sans-serif; font-size: 18px; }
+.nt-__ID__ :is(h1, h2) { font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+.nt-__ID__ h1 { font-size: clamp(2.8rem, 8vw, 7rem); max-width: 11em; }
+.nt-__ID__ h2 { font-size: clamp(2.2rem, 5vw, 4.5rem); }
+.nt-__ID__ :is(header, section) { padding-inline: clamp(20px, 5vw, 80px); }
+
+.__ID__-nav { display: flex; align-items: center; gap: 28px; padding-block: 18px; }
+.__ID__-nav nav { display: flex; gap: 28px; margin-left: auto; }
+.__ID__-logo { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 1.4rem; font-weight: 700; overflow-wrap: anywhere; }
+.__ID__-logo img { max-height: 40px; max-width: 120px; }
+.nt-__ID__ .__ID__-btn { display: inline-block; flex: none; padding: 13px 24px; border-radius: 8px; background: var(--a); color: var(--ai); font-weight: 700; }
+
+.__ID__-hero { padding-block: clamp(24px, 4vw, 56px); }
+.__ID__-hero p { max-width: 32em; margin-block: 22px; }
+.__ID__-hero > img { width: 100%; height: clamp(260px, 44vw, 620px); margin-top: 36px; border-radius: 14px; object-fit: cover; }
+
+.__ID__-offer { padding-block: clamp(56px, 8vw, 120px); }
+.nt-__ID__ .__ID__-offer ul { margin-top: 32px; }
+.__ID__-offer li { padding-block: 20px; border-top: 2px solid currentColor; font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 700; overflow-wrap: anywhere; }
+
+.__ID__-contact { padding-block: clamp(56px, 8vw, 120px); background: var(--a); color: var(--ai); }
+.__ID__-contact p { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 24px; font-size: 1.3rem; }
+.nt-__ID__ .__ID__-contact a { text-decoration: underline; overflow-wrap: anywhere; }
+
+@media (max-width: 700px) { .__ID__-nav nav { display: none; } .__ID__-nav .__ID__-btn { margin-left: auto; } }

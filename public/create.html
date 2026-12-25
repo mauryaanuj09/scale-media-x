@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your demo | Scale Media X</title>
+<meta name="description" content="Add your details and see a working demo of your website.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;600;700&family=Italiana&family=Marcellus&family=Syne:wght@400;700;800&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="assets/templates.css">
+<link rel="stylesheet" href="assets/designs/base.css">
+<script src="assets/catalog.js"></script>
+<script>CATALOG.styles()</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="bar"><a data-logo class="logo"></a></header>
+<main class="maker">
+  <form id="form" novalidate>
+    <h1>What are we building?</h1>
+    <div class="f"><label class="l" for="name">Your name or brand</label><input id="name" maxlength="48" autocomplete="organization" aria-describedby="name-err"><p class="err" id="name-err"></p></div>
+    <div class="f"><label class="l" for="services">What do you do or offer?</label><textarea id="services" rows="2" maxlength="260" placeholder="Rooftop solar, Solar pumps, Battery backup" aria-describedby="services-hint services-err"></textarea><p class="hint" id="services-hint">Separate with commas, up to 6. These become the sections of your website.</p><p class="err" id="services-err"></p></div>
+    <fieldset aria-describedby="picks-hint template-err"><legend>Industry</legend><p class="hint" id="picks-hint" role="status">We choose this from your details. You can change it.</p><div class="picks" id="picks"></div><p class="err" id="template-err" role="alert"></p></fieldset>
+    <div class="two">
+      <div class="f"><label class="l" for="contact">Contact number</label><input id="contact" type="tel" maxlength="20" autocomplete="tel" aria-describedby="contact-err"><p class="err" id="contact-err"></p></div>
+      <div class="f"><label class="l" for="email">Email</label><input id="email" type="email" maxlength="120" autocomplete="email" aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+    </div>
+    <div class="f"><p class="l"><b>Logo</b> <span class="opt">(optional)</span></p>
+      <div class="logo-pick"><input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-describedby="logo-err"><label for="logo">Upload logo</label><img id="logo-img" alt="Your logo" hidden><button type="button" id="logo-clear" hidden>Remove</button></div>
+      <p class="err" id="logo-err" role="alert"></p></div>
+    <div class="f"><p class="l"><b>Main photo</b> <span class="opt">(optional)</span></p>
+      <div class="logo-pick"><input type="file" id="photo" accept="image/png,image/jpeg,image/webp" aria-describedby="photo-err"><label for="photo">Upload photo</label><img id="photo-img" alt="Your photo" hidden><button type="button" id="photo-clear" hidden>Remove</button></div>
+      <p class="hint">Your shop, team or best product. It goes at the top of your website.</p><p class="err" id="photo-err" role="alert"></p></div>
+    <div class="f"><label class="l" for="headline">Headline <span class="opt">(optional)</span></label><input id="headline" maxlength="70" placeholder="We write one for you if you leave this empty"></div>
+    <div class="trap" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="err" id="form-err" role="alert"></p>
+    <button class="btn" type="submit">Create my demo</button>
+    <p class="hint">Your number and email appear on the demo and are sent to Scale Media X so we can contact you about it. The demo link stops working after 7 days.</p>
+  </form>
+  <div class="preview" id="preview" inert aria-hidden="true"><div></div></div>
+</main>
+<div class="curtain" id="curtain" role="status"></div>
+<script src="assets/config.js"></script>
+<script src="assets/brand.js"></script>
+<script src="assets/templates.js"></script>
+<script>CATALOG.scripts()</script>
+<script src="assets/match.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/create.js"></script>
+</body>
+</html>

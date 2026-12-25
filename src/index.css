@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Colours and font from the Scale Media X brand document.
+   Cobalt leads, navy is for text, yellow is only for buttons and highlights, coral is used a little, sky is for light cards. */
+@theme {
+  --color-cobalt: #1238d6;
+  --color-ink: #0a1546;
+  --color-yellow: #ffd21f;
+  --color-coral: #ff6b4a;
+  --color-sky: #b9cbff;
+  --color-mist: #eef2ff;
+  --color-paper: #ffffff;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-[1.0625rem] leading-relaxed font-medium text-ink; --accent: var(--color-cobalt); --line: var(--color-cobalt); overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+/* Headline: Archivo ExtraBold, width 112%. <em> takes the accent colour. */
+@utility display {
+  font-family: var(--font-sans);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  & em { font-style: normal; color: var(--accent); }
+}
+@utility headline { font-size: clamp(2rem, 4.9vw, 5.2rem); }
+@utility wrap { width: 100%; padding-inline: clamp(1.15rem, 4vw, 4.5rem); }
+
+/* Sections on cobalt or navy: white text, yellow accent. */
+@utility on-dark { color: #fff; --accent: var(--color-yellow); --line: var(--color-yellow); }
+/* Cards with a thick outline and a solid shadow. */
+@utility brand-card { border: 3px solid var(--color-ink); border-radius: 14px; box-shadow: 7px 7px 0 var(--color-ink); }
+
+.brand-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .7rem 1.4rem;
+  border: 3px solid var(--color-ink); border-radius: 12px; background: var(--color-yellow); color: var(--color-ink); box-shadow: 5px 5px 0 var(--color-ink);
+  font-weight: 700; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: transform .18s, box-shadow .18s;
+}
+.brand-btn.is-blue { background: var(--color-cobalt); color: #fff; }
+.brand-btn:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--color-ink); }
+.brand-btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--color-ink); }
+.brand-btn:disabled { opacity: .65; }
+.brand-logo, .brand-mark { display: block; width: 100%; height: auto; }

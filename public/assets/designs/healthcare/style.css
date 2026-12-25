@@ -1,0 +1,195 @@
+/* Healthcare (Medivra). Sizes are the Figma values at 1440px; cqw keeps them in proportion. */
+.nt-healthcare {
+  --ink: #0b2d32; --muted: #4f6c70; --line: #cfe3e1; --surface: #eaf6f5; --deep: #063a3f; --mint: #a9e5dc; --teal: #0a7771;
+  --pad: max(20px, 8.333cqw, (100cqw - 1320px) / 2); --ease: cubic-bezier(.16, 1, .3, 1);
+  background: #fff; color: var(--ink); font-family: Figtree, system-ui, sans-serif;
+
+  h1, h2, h3, blockquote, .healthcare-brand, .healthcare-numbers b, .healthcare-visit li > span { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 700; }
+  :is(h1, p, blockquote) { text-wrap: pretty; }
+  h2 { text-wrap: wrap; }
+  h2 { font-size: clamp(34px, 18px + 2.36cqw, 62px); line-height: 1.08; letter-spacing: -.02em; }
+  h3, .healthcare-visit li > span { font-size: clamp(22px, 1.667cqw, 27px); line-height: 1.25; letter-spacing: -.006em; }
+  p { line-height: 1.6; }
+  .healthcare-lead { font-size: clamp(18px, 1.39cqw, 22px); line-height: 1.55; color: var(--muted); }
+
+  .healthcare-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 55px; padding: 16px 28px; border-radius: 14px; background: var(--a); color: var(--ai); font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; transition: transform .25s var(--ease), filter .25s, background .25s; }
+  .healthcare-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+  .healthcare-btn:active { transform: scale(.98); }
+  .healthcare-btn-2 { background: var(--surface); color: var(--teal); }
+  .healthcare-btn-3 { background: #fff; color: var(--teal); }
+  .healthcare-btn-2:hover { background: #d9efec; filter: none; }
+
+  .healthcare-brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: clamp(18px, 26px * var(--fit) * 1.4, 26px); line-height: 1.05; letter-spacing: -.01em; }
+  .healthcare-brand-name { max-width: 270px; overflow-wrap: anywhere; }
+  .healthcare-mark { flex: none; }
+  .healthcare-logo { flex: none; width: auto; height: 46px; max-width: 130px; padding: 5px; border-radius: 10px; background: #fff; object-fit: contain; }
+
+  .healthcare-top { display: flex; justify-content: space-between; align-items: center; gap: 4px 20px; padding: 12px var(--pad); background: var(--deep); color: var(--mint); font-size: 14px; }
+  .healthcare-top p { line-height: 1.5; }
+  .healthcare-top a { display: flex; align-items: center; gap: 8px; font-weight: 600; line-height: 1.4; color: #fff; }
+
+  .healthcare-nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px var(--pad); }
+  .healthcare-links { display: flex; gap: clamp(20px, 2.5cqw, 36px); font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .healthcare-links a { padding: 12px 0; background: linear-gradient(var(--teal), var(--teal)) 0 calc(100% - 8px) / 0 2px no-repeat; transition: background-size .3s var(--ease); }
+  .healthcare-links a:hover { background-size: 100% 2px; }
+  .healthcare-menu { display: none; position: relative; }
+  .healthcare-menu summary { display: grid; place-content: center; gap: 7px; width: 48px; height: 48px; border-radius: 14px; background: var(--surface); }
+  .healthcare-menu summary i { width: 20px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .3s var(--ease); }
+  .healthcare-menu[open] summary i:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .healthcare-menu[open] summary i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+  .healthcare-menu nav { position: absolute; right: 0; top: 58px; width: min(290px, 100cqw - 40px); padding: 10px; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px #063a3f38; }
+  .healthcare-menu nav a { display: block; padding: 13px 16px; border-radius: 12px; font-size: 18px; font-weight: 600; }
+  .healthcare-menu nav a:hover { background: var(--surface); }
+
+  .healthcare-hero { padding: clamp(28px, 3.89cqw, 72px) calc(var(--pad) - min(60px, 4.167cqw)) 24px; }
+  .healthcare-intro { display: grid; grid-template-columns: 76fr 38fr; align-items: end; gap: 60px; padding: 0 min(60px, 4.167cqw); }
+  h1 { font-size: max(34px, clamp(46px, 22px + 4.3cqw, 98px) * var(--hs)); line-height: 1; letter-spacing: -.03em; }
+  .healthcare-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .healthcare-photo { margin-top: 56px; height: clamp(300px, 43.05cqw, 760px); border-radius: 32px; overflow: hidden; }
+  .healthcare-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .healthcare-book { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: center; gap: 24px; margin: -64px min(60px, 4.167cqw) 0; padding: 28px; border-radius: 24px; background: #fff; box-shadow: 0 20px 60px #063a3f24; }
+  .healthcare-book label { padding: 4px 24px 4px 0; border-right: 1px solid var(--line); }
+  .healthcare-book span { display: block; font-size: 14px; color: var(--muted); }
+  .healthcare-book :is(input, select) { width: 100%; height: 28px; font-weight: 600; }
+  input::placeholder { color: inherit; opacity: 1; }
+  select { appearance: none; padding-right: 20px !important; text-overflow: ellipsis; background-image: linear-gradient(45deg, #0000 50%, var(--teal) 50%), linear-gradient(-45deg, #0000 50%, var(--teal) 50%) !important; background-position: right 6px center, right 0 center !important; background-size: 6px 6px !important; background-repeat: no-repeat !important; cursor: pointer; }
+  :is(input, select):focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  .healthcare-numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; padding: clamp(48px, 5cqw, 90px) var(--pad); color: var(--muted); }
+  .healthcare-numbers b { display: block; margin-bottom: 6px; font-size: clamp(38px, 3.89cqw, 70px); line-height: 1; letter-spacing: -.02em; color: var(--teal); }
+
+  .healthcare-care { padding: clamp(72px, 7.64cqw, 130px) var(--pad); background: var(--surface); }
+  .healthcare-care-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .healthcare-care h2 { max-width: 620px; }
+  .healthcare-care-top .healthcare-btn { flex: none; }
+  .healthcare-cards { margin-top: 48px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 19px; }
+  .healthcare-cards article { grid-column: span 2; display: flex; flex-direction: column; gap: 44px; padding: 30px; border-radius: 20px; background: #fff; transition: transform .35s var(--ease), box-shadow .35s; }
+  .healthcare-cards article:hover { transform: translateY(-4px); box-shadow: 0 20px 40px #063a3f14; }
+  .healthcare-cards :is(h3, p) { overflow-wrap: anywhere; }
+  .healthcare-cards p { margin-top: 6px; color: var(--muted); }
+  .healthcare-n1 article { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; align-items: center; padding: 44px; }
+  .healthcare-n1 h3 { font-size: clamp(26px, 2.36cqw, 42px); }
+  :is(.healthcare-n2, .healthcare-n4) article, .healthcare-n5 article:nth-child(n+4) { grid-column: span 3; }
+
+  .healthcare-doctors, .healthcare-stories { padding: clamp(76px, 9.03cqw, 150px) var(--pad); }
+  .healthcare-doctors h2 { max-width: 14.7em; }
+  .healthcare-team { margin-top: 52px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .healthcare-pic { margin-bottom: 20px; aspect-ratio: 384 / 440; border-radius: 24px; overflow: hidden; background: #d5efed; }
+  .healthcare-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .healthcare-team article:hover img { transform: scale(1.03); }
+  .healthcare-team p { margin: 4px 0 9px; color: var(--muted); overflow-wrap: anywhere; }
+  .healthcare-slot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; font-size: 14px; font-weight: 600; }
+  .healthcare-slot a { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--teal); }
+  .healthcare-arrow { transition: transform .3s var(--ease); }
+  .healthcare-slot a:hover .healthcare-arrow { transform: translateX(4px); }
+
+  .healthcare-visit { display: grid; grid-template-columns: 480fr 620fr; align-items: start; gap: clamp(32px, 6.94cqw, 120px); padding: clamp(72px, 7.64cqw, 130px) var(--pad); background: var(--deep); color: #fff; }
+  .healthcare-visit .healthcare-lead { margin-top: 22px; }
+  .healthcare-visit p { color: var(--mint); }
+  .healthcare-visit li { position: relative; display: flex; gap: 28px; padding: 26px 0; }
+  .healthcare-visit li::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: #fff3; transform-origin: left; }
+  .healthcare-visit li > span { flex: none; width: 40px; color: var(--mint); }
+  .healthcare-visit li p { margin-top: 4px; }
+
+  .healthcare-quotes { margin-top: 52px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .healthcare-quotes figure { display: flex; flex-direction: column; padding: 32px; border: 1px solid var(--line); border-radius: 20px; }
+  .healthcare-stars { display: flex; gap: 3px; margin-bottom: 18px; }
+  .healthcare-quotes blockquote { margin: 0 0 36px; font-size: clamp(22px, 1.667cqw, 28px); font-weight: 500; line-height: 1.42; letter-spacing: -.004em; }
+  .healthcare-quotes figcaption { margin-top: auto; font-size: 14px; color: var(--muted); }
+  .healthcare-quotes b { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+
+  .healthcare-cover-wrap { padding: 0 var(--pad); }
+  .healthcare-cover { display: flex; align-items: center; gap: 20px; padding: 40px 48px; border-radius: 24px; background: var(--surface); }
+  .healthcare-shield { flex: none; }
+  .healthcare-cover p { margin-top: 2px; color: var(--muted); }
+  .healthcare-cover .healthcare-btn { margin-left: auto; flex: none; }
+
+  .healthcare-end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); align-items: start; gap: clamp(40px, 5.55cqw, 100px); padding: clamp(76px, 9.03cqw, 150px) var(--pad); }
+  .healthcare-faq { margin-top: 28px; }
+  .healthcare-faq details { padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .healthcare-faq summary { display: flex; justify-content: space-between; gap: 40px; }
+  .healthcare-faq p { margin-top: 8px; padding-right: 64px; color: var(--muted); }
+  .healthcare-plus { flex: none; margin-top: 3px; transition: transform .35s var(--ease); }
+  .healthcare-faq details[open] .healthcare-plus { transform: rotate(45deg); }
+  .healthcare-form { display: grid; gap: 18px; padding: 40px; border-radius: 28px; background: var(--surface); }
+  .healthcare-form span { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .healthcare-form :is(input, select) { width: 100%; height: 58px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px; background-color: #fff; color: var(--muted); }
+  .healthcare-form select { padding-right: 44px !important; background-position: right 25px center, right 19px center !important; }
+  .healthcare-form p { font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+  .healthcare-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 48px var(--pad); background: var(--deep); color: var(--mint); font-size: 14px; }
+  .healthcare-foot .healthcare-brand { color: #fff; }
+  .healthcare-foot p { display: flex; flex-wrap: wrap; gap: 0 24px; max-width: 420px; }
+  .healthcare-foot p:last-child { display: block; max-width: 300px; overflow-wrap: anywhere; }
+  .healthcare-foot p a { padding: 10px 0; overflow-wrap: anywhere; }
+  .healthcare-foot p a:hover { color: #fff; }
+
+  @container (max-width: 1080px) {
+    :is(h1, h2) { text-wrap: balance; }
+    .healthcare-links, .healthcare-nav-btn { display: none; }
+    .healthcare-menu { display: block; }
+    .healthcare-nav { padding-block: 16px; }
+    .healthcare-intro { grid-template-columns: 1fr; gap: 24px; }
+    .healthcare-intro .healthcare-lead { max-width: 560px; }
+    .healthcare-photo { margin-top: 40px; }
+    .healthcare-book { grid-template-columns: 1fr 1fr; }
+    .healthcare-book label:nth-child(even) { border: 0; padding-right: 0; }
+    .healthcare-book .healthcare-btn { grid-column: 1 / -1; }
+    .healthcare-numbers { grid-template-columns: 1fr 1fr; }
+    .healthcare-cards article:nth-child(n) { grid-column: span 3; }
+    .healthcare-cards:is(.healthcare-n1, .healthcare-n3, .healthcare-n5) article:last-child { grid-column: 1 / -1; }
+    .healthcare-visit, .healthcare-end { grid-template-columns: 1fr; }
+    .healthcare-quotes { grid-template-columns: 1fr; }
+    .healthcare-quotes blockquote { margin-bottom: 24px; }
+  }
+  @container (max-width: 640px) {
+    .healthcare-top { flex-wrap: wrap; justify-content: center; gap: 0 20px; padding-block: 8px; font-size: 15px; white-space: nowrap; }
+    .healthcare-top a { min-height: 32px; }
+    .healthcare-numbers { column-gap: 20px; }
+    .healthcare-hero { padding-inline: 12px; }
+    .healthcare-intro { padding-inline: 8px; }
+    .healthcare-ctas .healthcare-btn { flex: 1; padding-inline: 14px; white-space: nowrap; }
+    .healthcare-photo { height: 340px; border-radius: 24px; }
+    .healthcare-book { margin-inline: 8px; grid-template-columns: 1fr; gap: 0; padding: 12px 20px 20px; }
+    .healthcare-book label:nth-child(n) { padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); }
+    .healthcare-book :is(input, select) { height: 44px; margin-top: -4px; }
+    .healthcare-book .healthcare-btn { margin-top: 20px; }
+    .healthcare-care-top { flex-direction: column; align-items: flex-start; }
+    .healthcare-cards, .healthcare-team, .healthcare-quotes { margin-top: 32px; }
+    .healthcare-cards article:nth-child(n) { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; align-items: flex-start; gap: 18px; padding: 24px 20px; }
+    .healthcare-team { grid-template-columns: 1fr; gap: 40px; }
+    .healthcare-visit li { gap: 8px; }
+    .healthcare-cover { flex-wrap: wrap; padding: 28px 22px; }
+    .healthcare-cover > div { flex: 1 1 200px; }
+    .healthcare-cover .healthcare-btn { margin: 0; width: 100%; }
+    .healthcare-form { padding: 28px 20px; margin-inline: -8px; }
+    .healthcare-faq summary { gap: 20px; }
+    .healthcare-faq p { padding-right: 0; }
+    .healthcare-slot, .healthcare-quotes figcaption, .healthcare-form :is(span, p), .healthcare-book span, .healthcare-foot { font-size: 16px; }
+    .healthcare-foot { flex-direction: column; align-items: flex-start; }
+  }
+}
+
+@container (max-width: 640px) { .nt-healthcare { --pad: 20px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The doors open on the reception, then the booking bar settles in. */
+  .is-live .nt-healthcare {
+    h1 { animation: healthcare-up .9s var(--ease) both; }
+    .healthcare-intro > div { animation: healthcare-up .9s .12s var(--ease) both; }
+    .healthcare-photo { animation: healthcare-doors 1.3s .15s var(--ease) both; }
+    .healthcare-photo img { animation: healthcare-settle 1.8s .15s var(--ease) both; }
+    .healthcare-book { animation: healthcare-up .9s .7s var(--ease) both; }
+    .healthcare-cards article:hover .healthcare-icon { animation: healthcare-beat .9s ease-in-out; }
+  }
+  @supports (animation-timeline: view()) {
+    .is-live .nt-healthcare .healthcare-visit li::after { animation: healthcare-line linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .is-live .nt-healthcare .healthcare-pic { animation: healthcare-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes healthcare-up { from { opacity: 0; transform: translateY(26px); } }
+@keyframes healthcare-doors { from { clip-path: inset(0 34% round 32px); } to { clip-path: inset(0 0 round 32px); } }
+@keyframes healthcare-settle { from { transform: scale(1.12); } }
+@keyframes healthcare-line { from { transform: scaleX(0); } }
+@keyframes healthcare-rise { from { clip-path: inset(22% 0 0 round 24px); } to { clip-path: inset(0 0 0 round 24px); } }
+@keyframes healthcare-beat { 0%, 40%, 100% { transform: none; } 18%, 58% { transform: scale(1.16); } }

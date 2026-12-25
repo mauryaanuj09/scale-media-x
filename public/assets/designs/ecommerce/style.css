@@ -1,0 +1,211 @@
+/* E-commerce & Fashion. --u is one design pixel (the design is 1440 wide). */
+.nt-ecommerce {
+  --u: clamp(.55px, calc(100cqw / 1440), 1.25px); --pad: calc(48 * var(--u));
+  --t: max(16px, calc(16 * var(--u))); --s: max(14px, calc(14 * var(--u))); --l: max(17px, calc(20 * var(--u)));
+  --ink: #2a0e16; --muted: #765a61; --line: #dccdd0; --blush: #f6f0f1; --surface: #e9e0e1; --gold: #f0a818;
+  background: #fff; color: var(--ink); font-family: "Hanken Grotesk", sans-serif; font-size: var(--t); line-height: 1.55;
+}
+.nt-ecommerce .ecommerce-fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nt-ecommerce .ecommerce-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nt-ecommerce h2 { font: 500 calc(64 * var(--u))/1.02 "Playfair Display", serif; letter-spacing: -.02em; font-stretch: 100%; }
+.nt-ecommerce h3 { font-size: var(--t); font-weight: 600; line-height: 1.2; }
+.nt-ecommerce .ecommerce-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: calc(19 * var(--u)) calc(32 * var(--u)); background: var(--a); color: var(--ai); font-weight: 600; font-size: var(--t); line-height: 1.2; text-align: center; transition: filter .2s, background-color .2s, color .2s; }
+.nt-ecommerce .ecommerce-btn:hover { filter: brightness(1.15); }
+.nt-ecommerce .ecommerce-line { background: none; color: var(--ink); border: 1px solid var(--ink); }
+.nt-ecommerce .ecommerce-line:hover { background: var(--ink); color: #fff; filter: none; }
+
+.nt-ecommerce .ecommerce-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 40px; padding: 13px var(--pad); background: var(--a); color: var(--ai); font-size: var(--s); font-weight: 600; line-height: 1.4; text-align: center; }
+
+.nt-ecommerce .ecommerce-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: calc(22 * var(--u)) var(--pad); position: relative; z-index: 5; background: #fff; }
+.nt-ecommerce .ecommerce-links { display: flex; gap: calc(32 * var(--u)); font-size: var(--s); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.nt-ecommerce .ecommerce-links a { padding: 4px 0; }
+.nt-ecommerce .ecommerce-links a:hover, .nt-ecommerce .ecommerce-foot a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.nt-ecommerce .ecommerce-logo { display: inline-flex; align-items: center; gap: 12px; font: 500 clamp(19px, calc(38 * var(--u) * min(1, var(--fit) * 1.65)), calc(38 * var(--u)))/1.08 "Bodoni Moda", serif; letter-spacing: -.01em; text-wrap: balance; }
+.nt-ecommerce .ecommerce-logo span { max-width: calc(440 * var(--u)); overflow-wrap: anywhere; padding-bottom: .06em; }
+.nt-ecommerce .ecommerce-logo img { height: calc(44 * var(--u)); min-height: 38px; width: auto; max-width: 130px; object-fit: contain; background: #fff; border-radius: 6px; padding: 3px; }
+.nt-ecommerce .ecommerce-tools { display: flex; justify-content: flex-end; align-items: center; gap: 22px; }
+.nt-ecommerce .ecommerce-tools > a { display: inline-flex; align-items: center; gap: 6px; font-size: var(--s); font-weight: 600; min-height: 32px; }
+.nt-ecommerce .ecommerce-menu { display: none; }
+
+.nt-ecommerce .ecommerce-hero { position: relative; min-height: calc(900 * var(--u)); background: var(--blush); }
+.nt-ecommerce .ecommerce-pic { position: absolute; inset: 0 0 0 auto; width: 52.78%; overflow: hidden; }
+.nt-ecommerce .ecommerce-copy { position: relative; min-height: calc(900 * var(--u)); padding: calc(80 * var(--u)) var(--pad) calc(60 * var(--u)); display: flex; flex-direction: column; }
+.nt-ecommerce h1 { max-width: calc(612 * var(--u)); font: 500 calc(var(--h) * var(--u))/.88 "Bodoni Moda", serif; font-stretch: 100%; letter-spacing: -.05em; }
+.nt-ecommerce .ecommerce-over h1 { max-width: calc(1000 * var(--u)); }
+.nt-ecommerce .ecommerce-offer { margin: auto 0; padding: calc(40 * var(--u)) 0 0 calc(8 * var(--u)); max-width: calc(460 * var(--u)); display: grid; gap: calc(26 * var(--u)); }
+.nt-ecommerce .ecommerce-offer p { font-size: var(--l); color: var(--muted); }
+.nt-ecommerce .ecommerce-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.nt-ecommerce .ecommerce-offer .ecommerce-btns { width: max-content; max-width: calc(612 * var(--u)); }
+.nt-ecommerce .ecommerce-tag { position: absolute; z-index: 1; right: calc(40 * var(--u)); bottom: calc(52 * var(--u)); width: max(260px, calc(320 * var(--u))); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px; background: #fff; box-shadow: 0 12px 20px #2a0e1626; font-size: var(--s); line-height: 1.4; }
+.nt-ecommerce .ecommerce-tag b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.nt-ecommerce .ecommerce-tag small { font-size: inherit; color: var(--muted); line-height: 1.5; }
+.nt-ecommerce .ecommerce-tag img { flex: none; transition: transform .3s; }
+.nt-ecommerce .ecommerce-tag:hover img { transform: rotate(90deg); }
+
+/* Drawn hero for shops that sell something else than fashion: a carrier bag with the visitor's own name. */
+.nt-ecommerce .ecommerce-room { position: absolute; inset: 0; background: linear-gradient(104deg, #0000 22%, #fff9 22.4% 37%, #0000 37.4% 43%, #fff8 43.4% 60%, #0000 60.4%), linear-gradient(#e9e0e1 72%, #dccdd0 72.2%); }
+.nt-ecommerce .ecommerce-paperbag { position: absolute; left: 20%; bottom: 17%; width: 52%; height: 52%; display: grid; place-items: center; padding: 0 10% 0 4%; text-align: center; color: var(--ai); background: linear-gradient(90deg, #0000 84%, #0000002e 84.2% 92%, #00000047 92.2%) var(--a); font: 500 calc(72 * var(--u) * clamp(.42, var(--fitw), 1))/1 "Bodoni Moda", serif; letter-spacing: -.03em; box-shadow: inset 0 calc(5 * var(--u)) 0 #ffffff30; }
+.nt-ecommerce .ecommerce-paperbag::before { content: ""; position: absolute; left: 24%; bottom: 100%; width: 36%; height: 34%; border: calc(8 * var(--u)) solid var(--ink); border-bottom: 0; border-radius: 50% 50% 0 0 / 80% 80% 0 0; }
+.nt-ecommerce .ecommerce-paperbag::after { content: ""; position: absolute; z-index: -1; left: 40%; top: 86%; width: 96%; height: 15%; background: #2a0e1626; transform: skewX(-56deg); filter: blur(5px); }
+.nt-ecommerce .ecommerce-paperbag span { overflow-wrap: anywhere; max-width: 100%; }
+.nt-ecommerce .ecommerce-paperbag img { background: #fff; padding: 8%; border-radius: 8px; width: 90%; height: auto; max-height: 60%; object-fit: contain; }
+
+.nt-ecommerce .ecommerce-best { padding: calc(120 * var(--u)) var(--pad); display: grid; gap: calc(48 * var(--u)); }
+.nt-ecommerce .ecommerce-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; }
+.nt-ecommerce .ecommerce-head p { color: var(--muted); }
+.nt-ecommerce .ecommerce-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 16px; }
+.nt-ecommerce .ecommerce-grid > li { grid-column: span 3; min-width: 0; }
+.nt-ecommerce .ecommerce-grid[data-n="1"] > li { grid-column: span 12; }
+.nt-ecommerce .ecommerce-grid[data-n="2"] > li { grid-column: span 6; }
+.nt-ecommerce .ecommerce-grid:is([data-n="3"], [data-n="6"]) > li, .nt-ecommerce .ecommerce-grid[data-n="5"] > li:nth-child(-n+3) { grid-column: span 4; }
+.nt-ecommerce .ecommerce-grid[data-n="5"] > li { grid-column: span 6; }
+.nt-ecommerce .ecommerce-grid h3 { margin-top: 16px; overflow-wrap: anywhere; }
+.nt-ecommerce .ecommerce-grid p { margin-top: 4px; font-size: var(--s); line-height: 1.5; color: var(--muted); }
+.nt-ecommerce .ecommerce-grid .ecommerce-price { display: flex; align-items: baseline; gap: 10px; font-size: var(--t); }
+.nt-ecommerce .ecommerce-price b { font-weight: 600; color: var(--ink); }
+.nt-ecommerce .ecommerce-tile { position: relative; height: calc(410 * var(--u)); min-height: 300px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; overflow: hidden; background: var(--surface); }
+.nt-ecommerce .ecommerce-tile small { position: relative; padding: 6px 12px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.5; }
+.nt-ecommerce .ecommerce-tile .ecommerce-gold { background: var(--gold); color: var(--ink); }
+.nt-ecommerce .ecommerce-quick { position: relative; width: 100%; min-height: 44px; margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.4; transition: background-color .2s, color .2s; }
+.nt-ecommerce button.ecommerce-quick { background: #fff; padding: 12px 18px; font-size: 14px; font-weight: 600; }
+.nt-ecommerce .ecommerce-quick:hover { background: var(--ink); color: #fff; }
+.nt-ecommerce button.ecommerce-quick:hover { background: var(--gold); }
+.nt-ecommerce .ecommerce-c0 { background: var(--gold); color: var(--ink); }
+.nt-ecommerce .ecommerce-c1 { background: var(--a); color: var(--ai); }
+.nt-ecommerce .ecommerce-c2 { background: var(--surface); color: var(--ink); }
+.nt-ecommerce .ecommerce-c3 { background: var(--ink); color: var(--surface); }
+.nt-ecommerce .ecommerce-letter { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: .1em; font: 500 calc(360 * var(--u))/1 "Bodoni Moda", serif; letter-spacing: -.05em; }
+
+.nt-ecommerce .ecommerce-word { padding: 0 24px 70px; font-size: calc(var(--w) * var(--u)); text-align: center; overflow-wrap: anywhere; }
+
+.nt-ecommerce .ecommerce-look { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); }
+.nt-ecommerce .ecommerce-lookpic { position: relative; min-height: calc(900 * var(--u)); overflow: hidden; background: var(--a); }
+.nt-ecommerce .ecommerce-boxes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nt-ecommerce .ecommerce-set { display: grid; align-content: center; gap: calc(32 * var(--u)); padding: calc(60 * var(--u)) calc(72 * var(--u)); min-width: 0; }
+.nt-ecommerce .ecommerce-set li { display: flex; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.nt-ecommerce .ecommerce-set li div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.nt-ecommerce .ecommerce-set li p { margin-top: 2px; font-size: var(--s); line-height: 1.5; color: #6d5259; }
+.nt-ecommerce .ecommerce-set li b { font-weight: 600; }
+.nt-ecommerce .ecommerce-thumb { position: relative; flex: none; width: max(72px, calc(88 * var(--u))); aspect-ratio: 88 / 104; overflow: hidden; }
+.nt-ecommerce .ecommerce-set .ecommerce-letter { font-size: 56px; }
+.nt-ecommerce .ecommerce-set .ecommerce-c2 { background: #fff; }
+.nt-ecommerce .ecommerce-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.nt-ecommerce .ecommerce-total p { display: flex; align-items: baseline; gap: 12px; }
+.nt-ecommerce .ecommerce-total p b, .nt-ecommerce .ecommerce-phone { font: 500 max(24px, calc(30 * var(--u)))/1.2 "Playfair Display", serif; letter-spacing: -.006em; }
+.nt-ecommerce .ecommerce-total s, .nt-ecommerce .ecommerce-price s { color: #6d5259; }
+.nt-ecommerce button.ecommerce-btn { background: var(--a); color: var(--ai); padding: calc(19 * var(--u)) calc(32 * var(--u)); font-weight: 600; font-size: var(--t); }
+
+.nt-ecommerce .ecommerce-why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: calc(72 * var(--u)) var(--pad); border-bottom: 1px solid var(--line); }
+.nt-ecommerce .ecommerce-why h3 { font: 500 max(22px, calc(30 * var(--u)))/1.2 "Playfair Display", serif; letter-spacing: -.006em; }
+.nt-ecommerce .ecommerce-why p { margin-top: 4px; color: var(--muted); }
+
+.nt-ecommerce .ecommerce-sale { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: calc(72 * var(--u)); background: var(--gold); }
+.nt-ecommerce .ecommerce-clock { display: flex; gap: calc(10 * var(--u)); text-align: center; }
+.nt-ecommerce .ecommerce-clock p { width: calc(90 * var(--u)); min-width: 64px; font-size: var(--s); line-height: 1.5; }
+.nt-ecommerce .ecommerce-clock b { display: block; font: 500 calc(60 * var(--u))/1 "Playfair Display", serif; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; margin-bottom: 2px; }
+
+.nt-ecommerce .ecommerce-reviews { padding: calc(120 * var(--u)) var(--pad); display: grid; gap: calc(56 * var(--u)); }
+.nt-ecommerce .ecommerce-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.nt-ecommerce .ecommerce-quotes figure { border-top: 1px solid var(--ink); padding: 28px calc(28 * var(--u)) 0 0; display: grid; gap: 24px; align-content: start; }
+.nt-ecommerce .ecommerce-stars { display: flex; gap: 3px; }
+.nt-ecommerce .ecommerce-quotes blockquote { font: 500 max(22px, calc(34 * var(--u)))/1.32 "Playfair Display", serif; letter-spacing: -.006em; }
+.nt-ecommerce .ecommerce-quotes figcaption b { display: block; font-weight: 600; line-height: 1.3; }
+.nt-ecommerce .ecommerce-quotes figcaption span { font-size: var(--s); color: var(--muted); }
+
+.nt-ecommerce .ecommerce-craft { display: grid; grid-template-columns: 640fr 640fr; align-items: center; gap: calc(64 * var(--u)); padding: 0 var(--pad) calc(120 * var(--u)); }
+.nt-ecommerce .ecommerce-craftpic { position: relative; height: calc(560 * var(--u)); min-height: 340px; overflow: hidden; background: var(--surface); }
+.nt-ecommerce .ecommerce-craft > div:last-child { display: grid; gap: 24px; justify-items: start; }
+.nt-ecommerce .ecommerce-craft p { font-size: var(--l); color: var(--muted); max-width: 500px; }
+.nt-ecommerce .ecommerce-note { display: grid; place-items: center; background: linear-gradient(118deg, #0000 40%, #fff7 40.3% 62%, #0000 62.3%) var(--gold); }
+.nt-ecommerce .ecommerce-note > div { width: 62%; aspect-ratio: 1.45; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 24px; background: #fff; box-shadow: 0 18px 40px #2a0e1638; transform: rotate(-4deg); text-align: center; }
+.nt-ecommerce .ecommerce-note b { font: 500 calc(82 * var(--u))/1 "Bodoni Moda", serif; letter-spacing: -.04em; }
+.nt-ecommerce .ecommerce-note span { overflow-wrap: anywhere; }
+
+.nt-ecommerce .ecommerce-join { display: grid; justify-items: center; gap: calc(32 * var(--u)); padding: calc(120 * var(--u)) var(--pad); background: var(--a); color: var(--ai); text-align: center; }
+.nt-ecommerce .ecommerce-join h2 { max-width: calc(1200 * var(--u)); text-wrap: wrap; font: 500 calc(168 * var(--u))/.88 "Bodoni Moda", serif; letter-spacing: -.05em; }
+.nt-ecommerce .ecommerce-join form { display: flex; padding: 6px; background: #fff; max-width: 100%; }
+.nt-ecommerce .ecommerce-join input { width: calc(380 * var(--u)); min-width: 200px; padding: 0 20px; color: var(--ink); }
+.nt-ecommerce .ecommerce-join input::placeholder { color: var(--muted); opacity: 1; }
+.nt-ecommerce .ecommerce-join input:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; }
+.nt-ecommerce .ecommerce-join p { font-size: var(--s); line-height: 1.5; }
+
+.nt-ecommerce .ecommerce-foot { display: grid; grid-template-columns: 420fr 287fr 287fr 287fr; gap: 32px; padding: calc(72 * var(--u)) var(--pad); }
+.nt-ecommerce .ecommerce-foot > div { display: grid; gap: 10px; align-content: start; min-width: 0; overflow-wrap: anywhere; }
+.nt-ecommerce .ecommerce-foot p { font-size: var(--s); line-height: 1.5; color: var(--muted); }
+.nt-ecommerce .ecommerce-foot div > a:not(.ecommerce-logo) { color: var(--muted); justify-self: start; }
+
+@container (max-width: 1080px) {
+  .nt-ecommerce .ecommerce-logo { font-size: clamp(19px, calc(32px * min(1, var(--fit) * 1.65)), 32px); }
+  .nt-ecommerce .ecommerce-links { display: none; }
+  .nt-ecommerce .ecommerce-nav { grid-template-columns: 1fr auto; }
+  .nt-ecommerce .ecommerce-menu { display: block; }
+  .nt-ecommerce .ecommerce-menu summary { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; }
+  .nt-ecommerce .ecommerce-menu i, .nt-ecommerce .ecommerce-menu i::before { display: block; width: 22px; height: 2px; background: var(--ink); }
+  .nt-ecommerce .ecommerce-menu i { position: relative; transform: translateY(-3px); }
+  .nt-ecommerce .ecommerce-menu i::before { content: ""; position: absolute; top: 7px; }
+  .nt-ecommerce .ecommerce-menu nav { position: absolute; left: 0; right: 0; top: 100%; display: grid; padding: 8px var(--pad) 20px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px #2a0e1614; }
+  .nt-ecommerce .ecommerce-menu nav a { padding: 13px 0; font-weight: 600; border-top: 1px solid var(--line); }
+  .nt-ecommerce .ecommerce-tools > a { min-height: 44px; min-width: 28px; justify-content: center; }
+  .nt-ecommerce .ecommerce-sale { justify-content: flex-start; }
+  .nt-ecommerce .ecommerce-sale h2 { flex: 1 0 100%; }
+}
+@container (max-width: 760px) {
+  .nt-ecommerce { --u: .62px; --pad: 20px; --s: 16px; --l: 18px; }
+  .nt-ecommerce .ecommerce-strip p + p { display: none; }
+  .nt-ecommerce .ecommerce-nav { padding-block: 10px; gap: 12px; }
+  .nt-ecommerce .ecommerce-logo { font-size: clamp(18px, calc(32px * min(1, var(--fit) * 1.65)), 32px); }
+  .nt-ecommerce .ecommerce-user { display: none !important; }
+  .nt-ecommerce .ecommerce-tools { gap: 14px; }
+  .nt-ecommerce .ecommerce-btn, .nt-ecommerce button.ecommerce-btn { padding: 15px 24px; }
+  .nt-ecommerce .ecommerce-hero, .nt-ecommerce .ecommerce-copy { min-height: 0; }
+  .nt-ecommerce .ecommerce-hero { display: flex; flex-direction: column; }
+  .nt-ecommerce .ecommerce-copy { order: 1; padding: 36px var(--pad) 36px; }
+  .nt-ecommerce h1, .nt-ecommerce .ecommerce-over h1 { max-width: none; font-size: min(calc(var(--hm) * 1px), 22cqw); }
+  .nt-ecommerce .ecommerce-offer { margin: 24px 0 0; padding: 0; max-width: none; gap: 22px; }
+  .nt-ecommerce .ecommerce-offer .ecommerce-btns { width: auto; max-width: none; }
+  .nt-ecommerce .ecommerce-pic { order: 2; position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 4.6; }
+  .nt-ecommerce .ecommerce-paperbag { font-size: calc(11.5cqw * clamp(.42, var(--fitw), 1)); }
+  .nt-ecommerce .ecommerce-tag { right: 20px; bottom: 20px; width: auto; left: 20px; }
+  .nt-ecommerce .ecommerce-head { flex-direction: column; align-items: flex-start; }
+  .nt-ecommerce .ecommerce-grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+  .nt-ecommerce .ecommerce-grid[data-n] > li { grid-column: span 1; }
+  .nt-ecommerce .ecommerce-grid[data-n]:not([data-n="4"], [data-n="2"], [data-n="6"]) > li:first-child { grid-column: 1 / -1; }
+  .nt-ecommerce .ecommerce-tile { height: 58cqw; min-height: 210px; padding: 10px; }
+  .nt-ecommerce .ecommerce-letter { font-size: 40cqw; }
+  .nt-ecommerce .ecommerce-word { font-size: 13cqw; }
+  .nt-ecommerce .ecommerce-look { grid-template-columns: 1fr; }
+  .nt-ecommerce .ecommerce-lookpic { min-height: 0; aspect-ratio: 1; }
+  .nt-ecommerce .ecommerce-set { padding: 48px 20px 56px; gap: 22px; }
+  .nt-ecommerce .ecommerce-why { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-block: 52px; }
+  .nt-ecommerce .ecommerce-sale { padding: 48px 20px; }
+  .nt-ecommerce .ecommerce-clock { width: 100%; gap: 0; justify-content: space-between; }
+  .nt-ecommerce .ecommerce-clock b { font-size: 46px; }
+  .nt-ecommerce .ecommerce-quotes { grid-template-columns: 1fr; gap: 40px; }
+  .nt-ecommerce .ecommerce-quotes figure { gap: 16px; }
+  .nt-ecommerce .ecommerce-craft { grid-template-columns: 1fr; gap: 32px; }
+  .nt-ecommerce .ecommerce-craftpic { height: 88cqw; }
+  .nt-ecommerce .ecommerce-note > div { width: 78%; }
+  .nt-ecommerce .ecommerce-join h2 { font-size: 20cqw; max-width: 5em; }
+  .nt-ecommerce .ecommerce-join form { flex-direction: column; width: 100%; }
+  .nt-ecommerce .ecommerce-join input { width: 100%; min-height: 52px; }
+  .nt-ecommerce .ecommerce-foot { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+  .nt-ecommerce .ecommerce-foot > div:first-child { grid-column: 1 / -1; }
+  .nt-ecommerce .ecommerce-foot a { min-height: 32px; display: inline-flex; align-items: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .nt-ecommerce .ecommerce-pic { animation: ecommerce-open 1.2s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .is-live .nt-ecommerce .ecommerce-pic .ecommerce-fill { animation: ecommerce-settle 1.8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .is-live .nt-ecommerce h1 { animation: ecommerce-rise .9s .15s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .is-live .nt-ecommerce .ecommerce-offer { animation: ecommerce-rise .9s .3s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .is-live .nt-ecommerce .ecommerce-tag { animation: ecommerce-rise .8s .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .is-live .nt-ecommerce .ecommerce-tile :is(.ecommerce-fill, .ecommerce-letter) { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+  .is-live .nt-ecommerce .ecommerce-grid li:hover :is(.ecommerce-fill, .ecommerce-letter) { transform: scale(1.05); }
+  @supports (animation-timeline: view()) {
+    .is-live :is(.nt-ecommerce .ecommerce-lookpic, .nt-ecommerce .ecommerce-craftpic) :is(.ecommerce-fill, .ecommerce-boxes) { animation: ecommerce-drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes ecommerce-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes ecommerce-settle { from { transform: scale(1.14); } }
+@keyframes ecommerce-rise { from { opacity: 0; transform: translateY(36px); } }
+@keyframes ecommerce-drift { from { transform: scale(1.1); } to { transform: scale(1); } }
