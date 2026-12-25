@@ -1,0 +1,19 @@
+name: Unpack website
+on: push
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+        [ -f ScaleMediaX-website.zip ] || exit 0
+        unzip -q ScaleMediaX-website.zip
+        cp -r ScaleMediaX-website/. .
+        rm -r ScaleMediaX-website ScaleMediaX-website.zip
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add -A
+        git commit -qm "Add Scale Media X website"
+        git push
