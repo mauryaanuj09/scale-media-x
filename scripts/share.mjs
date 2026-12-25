@@ -1,6 +1,6 @@
 // npm run share
 // Builds a copy of the site in share/ that works from any address, with every photo and the video inside it.
-// Forms are in preview mode there: nothing is emailed and demos stay in the visitor's own browser.
+// GitHub Pages uses it. There is no server there: forms open WhatsApp and demos stay in the visitor's own browser.
 import fs from "node:fs";
 import path from "node:path";
 import { build } from "vite";
@@ -13,7 +13,7 @@ const isCode = (f) => /\.(tsx?|js|css|html)$/.test(f);
 const source = [...files(path.join(root, "src")), ...files(path.join(root, "public"))].filter((f) => isCode(f) && !f.includes("reactbits")).map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const cdn = source.match(/const CDN = "([^"]+)"/)[1];
 const wanted = new Map();
-for (const [id] of source.matchAll(/\b\d{13}-[0-9a-f]{12}\b/g)) wanted.set(`${id}.jpg`, `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=70`);
+for (const [id] of source.matchAll(/\b\d{10,13}-[0-9a-f]{12}\b/g)) wanted.set(`${id}.jpg`, `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=70`);
 for (const [, name] of source.matchAll(/"(hf_[\w-]+\.png)"/g)) wanted.set(name.replace(".png", ".webp"), `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(cdn + name)}&w=1400&q=82`);
 for (const [, name] of source.matchAll(/\}(hf_[\w-]+\.mp4)/g)) wanted.set(name, cdn + name);
 
@@ -45,9 +45,6 @@ for (const f of files(path.join(out, "assets")).filter((f) => /designs[\\/]|temp
   fs.writeFileSync(f, code);
 }
 fs.appendFileSync(path.join(out, "assets/config.js"), '\nwindow.SCALEX.preview = true;\nwindow.SCALEX.base = new URL(".", document.baseURI).href;\n');
-
-const index = path.join(out, "index.html");
-fs.writeFileSync(index, fs.readFileSync(index, "utf8").replace(/(<title>[^<]*<\/title>)/, `$1\n<meta name="claude:search" content="Preview of the Scale Media X creative marketing agency website. It opens with a short motion film, then a scroll story with cards, a sky and a camera, five services, twelve industries, website template demos and a contact form. Cobalt blue, navy and yellow. Also known as an agency landing page.">`));
 
 // The carousel component has unused sample photos of its own; those are not counted.
 const left = files(out).filter((f) => isCode(f)).filter((f) => /images\.unsplash\.com\/photo-|images\.higgs|cloudfront|["'`(]\/(assets|create|demo\.)/.test(fs.readFileSync(f, "utf8").replace(/^\s*\/\/.*$/gm, "")));
