@@ -86,9 +86,13 @@ Template hatane ke liye `catalog.js` se uski line aur `public/assets/designs/` s
 
 Har badlav ke baad `npm test` chalao. Koi file, photo ya shabd chhoot gaya ho toh yeh naam lekar batata hai.
 
-## Phone par dekhne wala link
+## GitHub Pages (abhi yahan live hai)
 
-`npm run share` se `share/` folder banta hai. Phir Claude se bolo "preview link banao". Yeh asli live site nahi, sirf dikhane ke liye copy hoti hai: forms email nahi bhejte, aur bana hua demo sirf usi phone mein rehta hai.
+`main` branch mein badlav aate hi `.github/workflows/pages.yml` site ko dobara live karta hai (`npm run share` se).
+
+Wahan server nahi hota, isliye contact form aur "I want this website" WhatsApp message kholte hain, email nahi jaata. Bana hua demo sirf usi browser mein khulta hai. Email aur share hone wale demo link ke liye Vercel use karo.
+
+Band karne ke liye: repository > Settings > Pages > Unpublish site.
 
 ## Live karna (Vercel)
 
