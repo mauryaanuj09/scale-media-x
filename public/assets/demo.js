@@ -28,9 +28,11 @@
   Templates.mount(page, d.template, d);
   document.title = `${d.name} | Website demo by Scale Media X`;
   const days = Math.max(1, Math.ceil((d.expires - Date.now()) / 864e5));
-  const text = `Hi Scale Media X, I like my website demo for ${d.name}. ${location.href}`;
-  bar.innerHTML = `<p id="status" role="status"><b>Demo by Scale Media X.</b> Numbers, prices and reviews are samples. Online for ${days} more ${days === 1 ? "day" : "days"}.</p>
-    <button class="copy" type="button" id="copy">Copy link</button>
+  // Without a server (GitHub Pages) the demo is only in this browser, so its link is not shared.
+  const only = SCALEX.preview;
+  const text = `Hi Scale Media X, I like my website demo for ${d.name}. ${only ? `Design: ${d.template}. Phone: ${d.contact}. Email: ${d.email}.` : location.href}`;
+  bar.innerHTML = `<p id="status" role="status"><b>Demo by Scale Media X.</b> Numbers, prices and reviews are samples. ${only ? "Saved in this browser for" : "Online for"} ${days} more ${days === 1 ? "day" : "days"}.</p>
+    <button class="copy" type="button" id="copy"${only ? " hidden" : ""}>Copy link</button>
     <a class="btn ghost" href="${e(Site.whatsapp(text))}" target="_blank" rel="noopener">WhatsApp us</a>
     <button class="btn" type="button" id="want">I want this website</button>`;
   bar.hidden = false;
@@ -40,6 +42,7 @@
     catch { ev.target.textContent = "Copy it from the address bar"; }
   };
   $("#want").onclick = async (ev) => {
+    if (only) return void window.open(Site.whatsapp(`${text} I want this website.`), "_blank", "noopener");
     const b = ev.currentTarget;
     b.disabled = true;
     b.textContent = "Sending";

@@ -18,6 +18,9 @@
   document.querySelectorAll("[data-phone]").forEach((el) => { el.href = `tel:+${cfg.contact.whatsapp}`; el.textContent = cfg.contact.phoneLabel; });
   document.querySelectorAll("[data-instagram]").forEach((el) => { if (cfg.contact.instagram) { el.href = cfg.contact.instagram; el.hidden = false; } });
 
+  // Text that differs on a copy without a server (GitHub Pages).
+  if (cfg.preview) document.querySelectorAll("[data-preview]").forEach((el) => (el.textContent = el.dataset.preview));
+
   const store = {
     get(area, key) { try { return JSON.parse(area.getItem(key)); } catch { return null; } },
     set(area, key, value) { try { area.setItem(key, JSON.stringify(value)); return true; } catch { return false; } },
