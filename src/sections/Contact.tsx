@@ -4,7 +4,8 @@ import { Logo } from "../components/Logo";
 import { contact, preview, whatsapp } from "../data";
 import { services } from "../services";
 
-const local = preview || ["localhost", "127.0.0.1"].includes(location.hostname);
+// preview: a copy without a server (GitHub Pages), so the message opens in WhatsApp instead.
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
 const field = "mt-1.5 block w-full rounded-lg border-3 border-transparent bg-paper px-4 py-3 font-medium text-ink focus:border-yellow focus:outline-none";
 
 export function Contact() {
@@ -15,6 +16,10 @@ export function Contact() {
     ev.preventDefault();
     const data = Object.fromEntries(new FormData(ev.currentTarget));
     setError("");
+    if (preview) {
+      window.open(whatsapp(["Hi Scale Media X, I filled in your contact form.", `Name: ${data.name}`, `Phone: ${data.phone}`, `Email: ${data.email}`, `Needs: ${data.service}`, data.message && `Message: ${data.message}`].filter(Boolean).join("\n")), "_blank", "noopener");
+      return setState("sent");
+    }
     setState("sending");
     try {
       if (!local) {
@@ -37,7 +42,7 @@ export function Contact() {
           <div className="mt-8"><HoverButton external href={whatsapp("Hi Scale Media X, I have something in mind and would like to talk.")}>Chat on WhatsApp</HoverButton></div>
         </div>
         {state === "sent" ? (
-          <p role="status" className="display self-center text-4xl">{local ? "Preview only: no email was sent." : <>Got it. <em>We will be in touch.</em></>}</p>
+          <p role="status" className="display self-center text-4xl">{preview ? <>Almost done. <em>Press send in WhatsApp.</em></> : local ? "Preview only: no email was sent." : <>Got it. <em>We will be in touch.</em></>}</p>
         ) : (
           <form onSubmit={send} className="grid gap-4 font-bold">
             <label>Your name<input name="name" required maxLength={60} autoComplete="name" className={field} /></label>
