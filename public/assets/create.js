@@ -8,7 +8,7 @@
   let logo = null, accent = null, photo = null;
 
   $("#picks").innerHTML = ids.map((id) => `<label><input type="radio" name="template" value="${id}" ${id === template ? "checked" : ""}><img src="assets/thumbs/${id}.webp" alt="">${e(Templates.list[id].label)}</label>`).join("");
-  $("#name").value = Site.draft.get().name || "";
+  $("#name").value ||= Site.draft.get().name || ""; // keeps a name typed while the page was still loading
 
   const services = () => $("#services").value.split(/[,\n]/).map((s) => s.trim().slice(0, 40)).filter(Boolean).slice(0, 6);
   const read = () => ({ template, name: $("#name").value.trim(), contact: $("#contact").value.trim(), email: $("#email").value.trim(), services: services(), headline: $("#headline").value.trim(), logo, accent, photo });
