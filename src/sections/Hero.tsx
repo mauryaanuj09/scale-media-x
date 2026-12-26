@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HoverButton } from "../components/HoverButton";
 import { Logo, Mark } from "../components/Logo";
 import ScrollVelocity from "../components/reactbits/ScrollVelocity";
@@ -15,8 +15,6 @@ const image = (file: string, w: number) => `https://images.higgs.ai/?default=1&o
 const sheet = image("hf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png", 1200);
 const sprites = {
   plane: { src: sheet, crop: [0.594, 0.613, 0.891, 0.816] },
-  pearl: { src: sheet, crop: [0.625, 0.152, 0.863, 0.395] },
-  capsule: { src: sheet, crop: [0.094, 0.656, 0.418, 0.793] },
   camera: { src: image("hf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png", 1400), crop: [0.148, 0.141, 0.879, 0.809] },
 };
 const skyPlate = image("hf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png", 2400);
@@ -29,19 +27,15 @@ const sprite = (name: keyof typeof sprites): CSSProperties => {
 const css = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 const LAST = ["that grow ", "businesses."]; // on phones the first part is its own line
+const LINES = "Growing brands that move people. Building fast and findable websites and campaigns. Every click is a chance to start a conversation and a sale. We bring design, search, ads and stories together to turn attention into customers.";
 
-/* ---- Pieces of the sideways line ---- */
-const Word = ({ children, grey }: { children: string; grey?: boolean }) => (
-  <span data-s="item" className="st-drop">{[...children].map((c, i) => <i key={i} style={css({ "--i": i })}>{grey ? <b>{c}</b> : c}</i>)}</span>
+/* Stickers: Label sits around a line, Tag is a word inside it. */
+const Label = ({ children, color, r, i, className }: { children: string; color: string; r: number; i: number; className: string }) => (
+  <span className={`st-label ${className}`} style={{ background: `var(--color-${color})`, ...css({ "--r": `${r}deg`, "--i": i }) }}>{children}</span>
 );
-const Label = ({ children, color, r, small, style }: { children: ReactNode; color: string; r: number; small?: boolean; style?: CSSProperties }) => (
-  <span data-s="item" className={`st-label st-bounce ${small ? "is-small" : ""}`} style={{ background: `var(--color-${color})`, ...css({ "--r": `${r}deg` }), ...style }}>{children}</span>
+const Tag = ({ children, color, r, i }: { children: string; color: string; r: number; i: number }) => (
+  <><span className="st-tag" style={{ background: `var(--color-${color})`, ...css({ "--r": `${r}deg`, "--i": i }) }}>{children}</span> </>
 );
-const Thing = ({ name, size, r = 0 }: { name: keyof typeof sprites; size: number; r?: number }) => (
-  <span data-s="item" className="st-sprite st-bounce" style={{ ...sprite(name), width: `${size}em`, ...css({ "--r": `${r}deg` }) }} />
-);
-const Spark = () => <span data-s="item" className="st-bounce"><svg viewBox="0 0 20 20" className="block size-[.34em] fill-yellow"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z" /></svg></span>;
-const Words = ({ children }: { children: string }) => <>{children.split(" ").map((w, i) => <Word key={i} grey={w.startsWith("*")}>{w.replace("*", "")}</Word>)}</>;
 
 /* Words that fade up one after another. *word* = grey. */
 const Rise = ({ text, from = 0, gap = 1 }: { text: string; from?: number; gap?: number }) => (
@@ -123,38 +117,32 @@ export function Hero() {
             <p data-s="say" className="display st-say is-last"><Rise text="*Real systems *that sell" from={4} /></p>
           </div>
           <div data-s="black" className="st-black" />
-        </div>
-      </section>
 
-      <section data-s="ribbon" className="st-ribbon">
-        <div className="st-stage">
-          <p className="sr-only">Growing brands that move people. Building fast websites and campaigns. Every click is a chance to start a conversation and a sale. We bring design, search, ads and stories together to turn attention into customers.</p>
-          <div aria-hidden data-s="track" className="st-track display">
-            <span className="st-start">
-              <span><Word grey>Growing</Word> <Word>brands</Word></span>
-              <span><Word>that</Word> <Word>move</Word> <Word grey>people.</Word></span>
-              <Label small color="coral" r={-6} style={{ top: "-2.6em", left: 0 }}>found on Google</Label>
-              <Label small color="yellow" r={-4} style={{ top: "-3em", left: "11.8em" }}>seen on Instagram</Label>
-              <Label small color="sky" r={4} style={{ bottom: "-2.6em", left: "1.6em" }}>India and the US</Label>
-            </span>
-            <Thing name="plane" size={1.35} r={-8} />
-            <Word grey>Building</Word>
-            <span className="st-stack"><Label color="yellow" r={-8}>fast</Label><Label color="sky" r={5}>and findable</Label></span>
-            <Words>websites *and campaigns.</Words>
-            <Spark /><Thing name="pearl" size={0.8} />
-            <Words>Every click *is *a</Words>
-            <Label color="coral" r={-8}>chance</Label>
-            <Thing name="plane" size={1.1} r={10} /><Thing name="pearl" size={0.5} /><Spark />
-            <Words>*to start *a</Words>
-            <Label color="yellow" r={4}>conversation</Label>
-            <Words>*and *a</Words>
-            <Label color="sky" r={-10}>sale</Label>
-            <Thing name="capsule" size={1.05} r={-8} />
-            <Words>We bring design, search, ads *and stories together *to turn attention *into customers.</Words>
-            <span className="w-[20vw]" />
+          <p className="sr-only">{LINES}</p>
+          <div data-s="frame" aria-hidden className="st-frame display">
+            <div data-s="turn" className="st-turn is-big">
+              <p className="relative">
+                <Label color="coral" r={-6} i={0} className="is-a">found on Google</Label>
+                <Label color="yellow" r={5} i={2} className="is-b">seen on Instagram</Label>
+                <Label color="sky" r={-4} i={4} className="is-c">India and the US</Label>
+                <b>Growing</b> brands<br />that move <em>people.</em>
+              </p>
+            </div>
+            <div data-s="turn" className="st-turn">
+              <p><Rise text="*Building" /><Tag color="yellow" r={-5} i={2}>fast</Tag><Rise text="*and" from={3} /><Tag color="sky" r={3} i={4}>findable</Tag><br /><Rise text="websites *and campaigns." from={5} /></p>
+            </div>
+            <div data-s="turn" className="st-turn">
+              <p><Rise text="Every click *is *a" /><Tag color="coral" r={-5} i={4}>chance</Tag><br /><Rise text="*to start *a" from={5} /><Tag color="yellow" r={3} i={8}>conversation</Tag><br /><Rise text="*and *a" from={9} /><Tag color="sky" r={-6} i={11}>sale.</Tag></p>
+            </div>
+            <div data-s="turn" className="st-turn is-long">
+              <p><Rise text="We bring design, search, ads *and stories together *to turn *attention *into" gap={0.7} /><em><Rise text="customers." from={10} /></em></p>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Shown only to visitors who ask for less motion. */}
+      <section aria-hidden className="st-end display">{LINES}</section>
 
       <div className="relative z-10 border-y-3 border-ink bg-yellow py-4 text-ink [--line:currentColor]">
         <ScrollVelocity
