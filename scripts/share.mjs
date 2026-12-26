@@ -13,7 +13,7 @@ const isCode = (f) => /\.(tsx?|js|css|html)$/.test(f);
 const source = [...files(path.join(root, "src")), ...files(path.join(root, "public"))].filter((f) => isCode(f) && !f.includes("reactbits")).map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const cdn = source.match(/const CDN = "([^"]+)"/)[1];
 const wanted = new Map();
-for (const [id] of source.matchAll(/\b\d{10,13}-[0-9a-f]{12}\b/g)) wanted.set(`${id}.jpg`, `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=70`);
+for (const [id] of source.matchAll(/\b\d{10,13}-[0-9a-f]{12}\b/g)) wanted.set(`${id}.jpg`, `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=70`).set(`${id}-small.jpg`, `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=62`);
 for (const [, name] of source.matchAll(/"(hf_[\w-]+\.png)"/g)) wanted.set(name.replace(".png", ".webp"), `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(cdn + name)}&w=1400&q=82`);
 for (const [, name] of source.matchAll(/\}(hf_[\w-]+\.mp4)/g)) wanted.set(name, cdn + name);
 
@@ -27,7 +27,7 @@ await Promise.all([...wanted].filter(([name]) => !fs.existsSync(path.join(media,
 
 /* 2. Point the code at those copies, and make every address relative. */
 const local = (code) => code
-  .replace(/https:\/\/images\.unsplash\.com\/photo-(\$\{\w+\}|[\w-]+)\?[^"'`]*/g, "assets/media/$1.jpg")
+  .replace(/https:\/\/images\.unsplash\.com\/photo-(\$\{\w+\}|[\w-]+)\?[^"'`]*/g, (all, id) => `assets/media/${id}${/[?&]w=[1-5]\d\d&/.test(all) ? "-small" : ""}.jpg`) // small places get the small copy
   .replace(/`https:\/\/images\.higgs\.ai\/[^`]*`/, '`assets/media/${file.replace(".png", ".webp")}`')
   .replace(cdn, "assets/media/");
 await build({
