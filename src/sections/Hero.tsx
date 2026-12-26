@@ -62,8 +62,8 @@ export function Hero() {
       <div data-s="nav" className="st-nav">
         <div className="wrap flex items-center justify-between gap-4 py-5">
           <Logo />
-          <nav aria-label="Main" className="hidden gap-5 rounded-xl border-3 border-ink bg-paper px-5 py-2.5 font-bold whitespace-nowrap min-[860px]:flex lg:gap-7 lg:px-6">
-            {[["What we do", "#what"], ["Services", "#services"], ["Industries", "#industries"], ["Free demo", "#demo"]].map(([label, href]) => (
+          <nav aria-label="Main" className="hidden gap-5 rounded-xl border-3 border-ink bg-paper px-5 py-2.5 font-bold whitespace-nowrap min-[940px]:flex lg:gap-7 lg:px-6">
+            {[["What we do", "#what"], ["Services", "#services"], ["Our work", "./work.html"], ["Industries", "#industries"], ["Free demo", "#demo"]].map(([label, href]) => (
               <a key={href} href={href} className="text-ink no-underline decoration-cobalt decoration-3 underline-offset-6 hover:underline">{label}</a>
             ))}
           </nav>
@@ -138,6 +138,10 @@ export function Hero() {
               <p><Rise text="We bring design, search, ads *and stories together *to turn *attention *into" gap={0.7} /><em><Rise text="customers." from={10} /></em></p>
             </div>
           </div>
+
+          <button data-s="next" type="button" aria-label="Scroll down" className="st-next" onClick={() => story.current?.next()}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 4v16M5 13l7 7 7-7" /></svg>
+          </button>
         </div>
       </section>
 
