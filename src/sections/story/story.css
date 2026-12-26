@@ -1,6 +1,6 @@
 /* Homepage scroll story. Sizes (--hfs, --cw ...) are set in engine.ts. */
 .st { --grey: #b9cbff; }
-.st-story { position: relative; height: 460vh; background: var(--color-cobalt); color: #fff; --accent: var(--color-yellow); }          /* 100vh + 2.65 x 1.36 screens, see SPAN in engine.ts */
+.st-story { position: relative; height: 429vh; background: var(--color-cobalt); color: #fff; --accent: var(--color-yellow); }          /* 100vh + 2.65 x 1.24 screens, see SPAN in engine.ts */
 .st-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .st-w { display: inline-block; }
 .st b { font-weight: inherit; color: var(--grey); }
@@ -62,16 +62,17 @@
 
 /* Sky and camera */
 .st-sky { position: absolute; inset: 0; z-index: 6; visibility: hidden; color: var(--color-ink); --grey: #4b5688; }
-.st-plate { position: absolute; inset: -4%; background: #c0c9d9 center / cover; }
+.st-plate { position: absolute; inset: -4%; background: #c0c9d9 center / cover; will-change: transform; }
 .st-plate video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
 .st-plate video.is-ready { opacity: .78; }
-.st-camera { position: absolute; top: 51%; left: 50%; width: var(--camw); transform-origin: 54% 31%; filter: drop-shadow(0 calc(var(--camw) * .12) calc(var(--camw) * .08) rgb(60 52 70 / .22)); }
+.st-camera { position: absolute; top: 51%; left: 50%; --big: calc(var(--camw) * 2.2); /* on computers it is drawn 2.2 times larger and scaled down in engine.ts, so the zoom stays sharp */ width: var(--big); transform-origin: 54% 31%; will-change: transform; filter: drop-shadow(0 calc(var(--big) * .12) calc(var(--big) * .08) rgb(60 52 70 / .22)); }
+.is-tall .st-camera { --big: var(--camw); }
 .st-say { position: absolute; font-size: var(--sfs); }
 .st-say.is-first { top: max(calc(var(--n) * 116), 6.4rem); left: clamp(1.15rem, 4vw, 4.5rem); }
 .st-say.is-last { right: clamp(1.15rem, 4vw, 4.5rem); bottom: calc(var(--n) * 46); text-align: right; }
 .st-black { position: absolute; inset: 0; z-index: 8; background: var(--color-ink); opacity: 0; pointer-events: none; }
 
-/* Blue panel that fills the screen, one line at a time */
+/* Blue screen inside the lens, one line at a time */
 .st-frame { position: absolute; inset: 0; z-index: 9; overflow: hidden; visibility: hidden; background: var(--color-cobalt); text-align: center; pointer-events: none; }
 .st-turn { position: absolute; inset: 0; display: grid; place-content: center; padding-inline: 1.15rem; font-size: calc(var(--mfs) * 1.1); line-height: 1.14; opacity: 0; transition: opacity .18s; }
 .st-turn.is-on { opacity: 1; }
@@ -85,7 +86,7 @@
 .st-tag { display: inline-block; padding: .06em .3em .12em; border-radius: .16em; color: var(--color-ink); font-size: .86em; opacity: 0; transform: rotate(-14deg) scale(.2); }
 .is-on .st-tag { opacity: 1; transform: rotate(var(--r)); transition: opacity .15s, transform .5s cubic-bezier(.3, 1.5, .5, 1); transition-delay: calc(var(--i) * .045s); }
 .st-label { position: absolute; padding: .4em .75em .45em; border-radius: .3em; color: var(--color-ink); font-weight: 800; font-size: clamp(.8rem, 1.5vw, 1.35rem); line-height: 1.2; letter-spacing: 0; white-space: nowrap; transform: rotate(-14deg) scale(0); }
-.is-full .st-label { transform: rotate(var(--r)); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); transition-delay: calc(var(--i) * .045s); }
+.is-on .st-label { transform: rotate(var(--r)); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); transition-delay: calc(var(--i) * .045s); }
 .st-label.is-a { bottom: calc(100% + 1em); left: 0; }
 .st-label.is-b { bottom: calc(100% + 1.6em); right: 0; }
 .st-label.is-c { top: calc(100% + 1em); right: 12%; }

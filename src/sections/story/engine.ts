@@ -1,13 +1,12 @@
 /* Drives the homepage scroll story. React draws the page once; this file moves it.
-   Story progress p = distance scrolled / SPAN screens; #top is as tall as p = 1.36 (set in story.css):
+   Story progress p = distance scrolled / SPAN screens; #top is as tall as p = 1.24 (set in story.css):
      0    - .08   cards leave the fan and scatter
      .11  - .25   cards open into a wheel
      .23  - .38   the wheel turns
      .34  - .5    the sky grows from a small window
      .44  - .73   the camera turns, then the view dives into its lens
-     .69  - .79   a small blue panel with the first line comes out of the dark lens
-     .81  - .96   the panel grows to fill the screen
-     TURNS        the other lines take its place one by one */
+     .66  - .72   inside the lens the screen turns blue
+     TURNS        lines of text appear there one by one */
 
 type Pose = [x: number, y: number, rot: number, scale: number, alpha: number];
 type Point = [number, number, number];
@@ -22,7 +21,7 @@ const mixPose = (a: Pose, b: Pose, t: number) => a.map((v, i) => mix(v, b[i], t)
 const RAD = Math.PI / 180;
 
 const SPAN = 2.65; // screens of scroll for p = 0 to 1
-const TURNS = [0, 1, 1.12, 1.24]; // p at which each line on the blue panel appears
+const TURNS = [0.7, 0.86, 0.98, 1.1]; // p at which each line on the blue screen appears
 const CARDS = 12, FAN = 6, ICONS = 7;
 const RISE = [0.4, 0.5, 0.33, 0.57, 0.63, 0.26]; // when each fan card comes up, seconds after the page opens
 const SCATTER = {
@@ -174,7 +173,7 @@ export function startStory(root: HTMLElement, opened: boolean) {
     const y = scrollY, end = storyH;
     flag(nav, "is-away", y > end - H * 0.5);
     if (y > end + H) { if (playing) { video.pause(); playing = false; } sy = y; return; } // far below: nothing to draw
-    sy = Math.abs(y - sy) > H * 2.5 ? y : mix(sy, y, ease(touch ? 0.34 : 0.2));
+    sy = Math.abs(y - sy) > H * 2.5 ? y : mix(sy, y, ease(touch ? 0.4 : 0.28));
 
     const p = Math.max(0, sy / (SPAN * H));
     const t = (now - begin) / 1000;
@@ -215,28 +214,21 @@ export function startStory(root: HTMLElement, opened: boolean) {
       plate.style.transform = `scale(${mix(1.18, 1, e).toFixed(4)})`;
       const zoom = ramp(p, 0.58, 0.73) ** 1.6 * ramp(skyShown, 0.9, 1);
       const yaw = mix(-10, 10, ramp(p, 0.44, 0.62)), bob = Math.sin((now / 1000) * 1.6) * 6 * n * (1 - zoom);
-      camera.style.transform = `translate(-50%,-50%) translateY(${bob.toFixed(1)}px) perspective(900px) rotateY(${yaw.toFixed(2)}deg) scale(${(mix(0.5, 1, e) * (1 + zoom * zoom * 28)).toFixed(3)})`;
+      camera.style.transform = `translate(-50%,-50%) translateY(${bob.toFixed(1)}px) perspective(900px) rotateY(${yaw.toFixed(2)}deg) scale(${((mix(0.5, 1, e) * (1 + zoom * zoom * 28)) / (tall ? 1 : 2.2)).toFixed(4)})`;
       black.style.opacity = ramp(zoom, 0.45, 0.85).toFixed(3);
       says.forEach((el) => (el.style.opacity = (1 - ramp(zoom, 0.02, 0.16)).toFixed(3))); // out of the way before the lens arrives
     } else black.style.opacity = p < 0.76 ? "0" : "1"; // once the lens is dark the sky is switched off
     flag(sky, "is-on", skyShown > 0.75);
     if (p > 0.03 && !video.src && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) video.src = video.dataset.src!;
-    const play = see && p < 0.74;
+    const play = see && skyShown > 0.98 && p < 0.7; // starting it while the window grows makes the growth stutter
     if (video.src && play !== playing) { playing = play; if (play) { video.playbackRate = 0.6; video.play().catch(() => {}); } else video.pause(); }
 
-    flag(nav, "is-light", skyShown > 0.93 && +black.style.opacity < 0.5);
+    flag(nav, "is-light", skyShown > 0.93 && p < 0.68);
 
-    // Blue panel that comes out of the lens, fills the screen and shows one line after another
-    const born = out(ramp(p, 0.69, 0.79)), grow = inOut(ramp(p, 0.81, 0.96));
-    frameEl.style.visibility = born > 0 ? "visible" : "hidden";
-    if (born > 0) {
-      const size = mix(mix(0.04, tall ? 0.72 : 0.5, born), 1, grow);
-      frameEl.style.transform = `scale(${size.toFixed(4)})`;
-      frameEl.style.opacity = ramp(p, 0.69, 0.71).toFixed(3);
-      frameEl.style.borderRadius = `${((20 * (1 - grow)) / size).toFixed(1)}px`;
-      frameEl.style.boxShadow = grow < 1 ? `0 0 0 ${(3 / size).toFixed(1)}px var(--color-yellow)` : "none";
-    }
-    flag(frameEl, "is-full", p > 0.93);
+    // Inside the lens the screen turns blue and shows one line after another
+    const blue = ramp(p, 0.66, 0.72);
+    frameEl.style.opacity = blue.toFixed(3);
+    frameEl.style.visibility = blue > 0 ? "visible" : "hidden";
     turns.forEach((el, i) => flag(el, "is-on", p >= TURNS[i] && !(p >= TURNS[i + 1]), `turn${i}`));
   };
 
