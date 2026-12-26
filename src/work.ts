@@ -2,6 +2,7 @@
    Order here = order on the page. Only show a business that has said yes to it.
 
    delivered  the number in the headings
+   experience how many years, on the homepage: first screen and yellow sticker
    id         name of the pictures in public/assets/work/
                 <id>.webp                 homepage card, 1200 x 900
                 <id>-1.webp, <id>-2.webp  the real pieces, in the order of "pieces"
@@ -14,6 +15,7 @@
               height = how tall that space is, in % of its width. Without it the pieces open like a hand of cards. */
 
 export const delivered = "150+";
+export const experience = "7+";
 
 type Spot = [left: number, top: number, width: number, tilt: number];
 export type Project = {
