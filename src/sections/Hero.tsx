@@ -4,6 +4,7 @@ import { Logo, Mark } from "../components/Logo";
 import ScrollVelocity from "../components/reactbits/ScrollVelocity";
 import { storyCards } from "../data";
 import { services } from "../services";
+import { experience } from "../work";
 import { Intro, playsIntro } from "./Intro";
 import { startStory } from "./story/engine";
 import { icons, palette } from "./story/icons";
@@ -92,7 +93,7 @@ export function Hero() {
               </span>
             </h1>
             <div className="st-more mt-4 flex flex-col items-center gap-5">
-              <p className="max-w-[36em] leading-snug text-balance md:text-lg">Scale Media X is a creative marketing agency. We connect ads, websites and automation into one system that keeps bringing customers to your business.</p>
+              <p className="max-w-[36em] leading-snug text-balance md:text-lg">Scale Media X is a creative marketing agency with {experience} years of experience. We connect ads, websites and automation into one system that keeps bringing customers to your business.</p>
               <div ref={button}><HoverButton href="#demo">See your free demo</HoverButton></div>
             </div>
           </div>
