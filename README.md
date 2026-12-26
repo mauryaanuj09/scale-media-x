@@ -19,6 +19,7 @@ Phir `http://localhost:5173` kholo. `npm test` server functions check karta hai,
 | Logo | `public/assets/brand.js` aur `public/assets/favicon.svg` |
 | Brand ke colours aur font | `src/index.css` (homepage), `public/assets/site.css` (form aur demo page) |
 | Services (naam, text, order) | `src/services.ts` |
+| Projects page aur "150+" ka number | `src/work.ts`, photos `public/assets/work/` |
 | Industries, unka text aur photos | `src/data.ts` |
 | Headline aur tagline | `src/sections/Hero.tsx` |
 | Contact section ka text | `src/sections/Contact.tsx` |
@@ -63,6 +64,30 @@ Photos abhi Unsplash se aati hain. Apni photos milne par `public/assets/` mein d
 Card, heading ki ginti ("Five services" > "Six services"), chalti patti aur contact form apne aap badal jaate hain. Hatane ke liye block delete karo, order badalne ke liye block upar neeche karo. Card par photo chahiye toh use `public/assets/services/` mein daalo aur `photo: "/assets/services/naam.jpg"` likho.
 
 Hero ka paragraph, "Website, SEO, ads and media, working as one." wali line aur opening film ke blocks likhe hue text hain. Zarurat ho toh `src/sections/Hero.tsx` aur `src/sections/Intro.tsx` mein badlo.
+
+## Naya project jodna
+
+Projects ka page `work.html` hai. Uski list `src/work.ts` mein hai.
+
+1. Client se pehle haan le lo.
+2. Project ka chhota naam (`id`) socho, jaise `solarfix`. Photos isi naam se `public/assets/work/` mein daalo:
+   - `solarfix-1.webp`, `solarfix-2.webp`: asli kaam (posters, website ke screenshots). 4 tak achhe lagte hain.
+   - `solarfix.webp`: homepage ka card, 1200 x 900. Sirf tab chahiye jab `home: true` ho. Homepage par 3 projects rakho.
+   - `solarfix-flyer.webp`: hamara flyer, 4:5. Sirf tab chahiye jab `flyer: true` ho.
+3. `src/work.ts` mein ek block copy karke apna text likho:
+
+```ts
+  {
+    id: "solarfix",
+    name: "Client ka naam",
+    tags: ["Kya karte hain", "Sheher"],
+    done: ["Website management", "Google Ads management"],
+    cover: "Homepage card ki photo mein kya dikh raha hai",
+    pieces: ["Offer poster", "Home page"],
+  },
+```
+
+`pieces` mein utne hi naam likho jitni numbered photos hain, usi order mein. Phir `npm test` chalao: koi photo chhoot gayi ho toh naam batata hai. Heading ki ginti ("seven") apne aap badalti hai. Hatane ke liye block delete karo.
 
 ## Naya template jodna
 

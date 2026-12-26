@@ -16,5 +16,6 @@ const rewrites: Plugin = {
 
 export default defineConfig({
   plugins: [rewrites, react(), tailwindcss()],
+  build: { rolldownOptions: { input: ["index.html", "work.html"] } }, // the two pages made with React
   server: { port: 5173, strictPort: true },
 });
