@@ -31,7 +31,7 @@
   const lakhs = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18, 20, 25, 30, 35, 40, 50, 60, 75, 100, 125, 150, 175, 200, 250, 300];
   const terms = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 10, 12, 15, 20, 25, 30];
   const rupees = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
-  const slider = (key, label, value, min, max, step, at) => `<label class="finance-slide"><span>${label}<output data-out="${key}">${value}</output></span><input type="range" data-in="${key}" min="${min}" max="${max}" step="${step}" value="${at}" aria-valuetext="${value}" style="--p:${(at - min) / (max - min)}"></label>`;
+  const slider = (key, label, value, min, max, step, at) => `<label class="finance-slide"><span>${label}<output data-out="${key}">${value}</output></span><input type="range" aria-label="${label}" data-in="${key}" min="${min}" max="${max}" step="${step}" value="${at}" aria-valuetext="${value}" style="--p:${(at - min) / (max - min)}"></label>`;
   const calculator = `<div class="finance-calc" id="finance-calculator"><div class="finance-ask"><h2>See your EMI first</h2>
       ${slider("amount", "Loan amount", "₹10,00,000", 0, lakhs.length - 1, 1, lakhs.indexOf(10))}${slider("rate", "Interest rate, per year", "10.5%", 7.5, 17.5, 0.1, 10.5)}${slider("term", "Repay over", "5 years", 0, terms.length - 1, 1, terms.indexOf(5))}</div>
     <div class="finance-answer"><p>Your monthly EMI</p><strong data-emi aria-live="polite">₹21,494</strong><dl><div><dt>Total interest</dt><dd data-interest>₹2,89,634</dd></div><div><dt>Total you repay</dt><dd data-total>₹12,89,634</dd></div></dl>${btn("Apply with this EMI", "#finance-apply", "", "data-use")}</div></div>`;
