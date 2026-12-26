@@ -91,6 +91,16 @@
 .st-label.is-b { bottom: calc(100% + 1.6em); right: 0; }
 .st-label.is-c { top: calc(100% + 1em); right: 12%; }
 .is-tall .st-label { font-size: min(.85rem, 3.3vw); }
+
+/* See-through arrow button: shows that there is more below */
+.st-next { position: absolute; z-index: 11; bottom: 1.25rem; left: 50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-left: -1.625rem; border: 2px solid currentColor; border-radius: 50%; background: rgb(10 21 70 / .28); color: #fff; cursor: pointer; opacity: 0; transition: opacity .6s .8s, color .3s, background-color .3s; }
+.is-open .st-next { opacity: 1; }
+.st-next.is-light { background: rgb(255 255 255 / .2); color: var(--color-ink); }
+.st-next:hover { background: var(--color-yellow); color: var(--color-ink); }
+.st-next:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
+.st-next svg { width: 1.5rem; animation: st-next 1.6s ease-in-out infinite; }
+@keyframes st-next { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(5px); } }
+@media (max-width: 1199px) { .st-say.is-last { bottom: 5.25rem; } } /* clear of the arrow button */
 .st-end { display: none; }
 
 /* People who ask for less motion get a normal, short page. */
@@ -98,4 +108,4 @@
 .is-calm .st-line > span, .is-calm .st-more { transform: none; opacity: 1; transition: none; }
 .is-calm .st-nav { position: absolute; }
 .is-calm .st-end { display: block; padding: 5rem clamp(1.15rem, 4vw, 4.5rem); background: var(--color-cobalt); color: #fff; font-size: calc(var(--mfs) * .7); line-height: 1.2; }
-.st.is-calm * { transition: none; }
+.st.is-calm * { transition: none; animation: none; }

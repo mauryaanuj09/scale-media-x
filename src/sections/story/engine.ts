@@ -22,6 +22,7 @@ const RAD = Math.PI / 180;
 
 const SPAN = 2.65; // screens of scroll for p = 0 to 1
 const TURNS = [0.7, 0.86, 0.98, 1.1]; // p at which each line on the blue screen appears
+const STOPS = [0.09, 0.3, 0.55, 0.8, 0.92, 1.04, 1.17]; // p where the arrow button stops: one for each scene
 const CARDS = 12, FAN = 6, ICONS = 7;
 const RISE = [0.4, 0.5, 0.33, 0.57, 0.63, 0.26]; // when each fan card comes up, seconds after the page opens
 const SCATTER = {
@@ -44,7 +45,7 @@ const spline = (pts: Point[], t: number) => {
 export function startStory(root: HTMLElement, opened: boolean) {
   const q = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-s="${name}"]`)!;
   const all = <T extends HTMLElement>(name: string) => [...root.querySelectorAll<T>(`[data-s="${name}"]`)];
-  const story = q("story"), hero = q("hero"), row = q("row"), plane = q("plane"), process = q("process"), sky = q("sky"), plate = q("plate"), camera = q("camera"), black = q("black"), says = all("say"), frameEl = q("frame"), turns = all("turn"), nav = q("nav"), fold = q("fold");
+  const story = q("story"), hero = q("hero"), row = q("row"), plane = q("plane"), process = q("process"), sky = q("sky"), plate = q("plate"), camera = q("camera"), black = q("black"), says = all("say"), frameEl = q("frame"), turns = all("turn"), nav = q("nav"), nextButton = q("next"), fold = q("fold");
   const video = q<HTMLVideoElement>("video");
   const cards = all("card"), icons = all("icon");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -223,7 +224,9 @@ export function startStory(root: HTMLElement, opened: boolean) {
     const play = see && skyShown > 0.98 && p < 0.7; // starting it while the window grows makes the growth stutter
     if (video.src && play !== playing) { playing = play; if (play) { video.playbackRate = 0.6; video.play().catch(() => {}); } else video.pause(); }
 
-    flag(nav, "is-light", skyShown > 0.93 && p < 0.68);
+    const light = skyShown > 0.93 && p < 0.68;
+    flag(nav, "is-light", light);
+    flag(nextButton, "is-light", light, "next");
 
     // Inside the lens the screen turns blue and shows one line after another
     const blue = ramp(p, 0.66, 0.72);
@@ -253,6 +256,11 @@ export function startStory(root: HTMLElement, opened: boolean) {
   return {
     /** Called when the opening film hands over to the page. */
     open() { if (begin === Infinity) begin = performance.now(); },
+    /** Arrow button: go to the next scene, and after the last one to the section below. */
+    next() {
+      const at = scrollY / (SPAN * H), stop = calm ? undefined : STOPS.find((v) => v > at + 0.02);
+      scrollTo({ top: stop ? stop * SPAN * H : storyH, behavior: calm ? "instant" : "smooth" });
+    },
     stop() { cancelAnimationFrame(frame); removeEventListener("resize", resize); watch.disconnect(); video.pause(); },
   };
 }
