@@ -17,7 +17,7 @@ const sprites = {
   plane: { src: sheet, crop: [0.594, 0.613, 0.891, 0.816] },
   camera: { src: image("hf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png", 1400), crop: [0.148, 0.141, 0.879, 0.809] },
 };
-const skyPlate = image("hf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png", 2400);
+const skyPlate = image("hf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png", 1600);
 const skyVideo = `${CDN}hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4`;
 
 const sprite = (name: keyof typeof sprites): CSSProperties => {
@@ -125,7 +125,7 @@ export function Hero() {
                 <Label color="coral" r={-6} i={0} className="is-a">found on Google</Label>
                 <Label color="yellow" r={5} i={2} className="is-b">seen on Instagram</Label>
                 <Label color="sky" r={-4} i={4} className="is-c">India and the US</Label>
-                <b>Growing</b> brands<br />that move <em>people.</em>
+                <Rise text="*Growing brands" /><br /><Rise text="that move" from={2} /><em><Rise text="people." from={4} /></em>
               </p>
             </div>
             <div data-s="turn" className="st-turn">
