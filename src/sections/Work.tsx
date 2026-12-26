@@ -15,7 +15,7 @@ export function Work() {
         {some.map((p) => (
           <li key={p.id}>
             <a href={`./work.html#${p.id}`} className="brand-card group flex h-full flex-col overflow-hidden bg-paper text-ink no-underline">
-              <span className="block overflow-hidden border-b-3 border-ink"><img src={`/assets/work/${p.id}.webp`} alt={p.cover} width="1200" height="900" loading="lazy" className="block aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 ease-out-soft motion-safe:group-hover:scale-[1.04]" /></span>
+              <span className="block overflow-hidden border-b-3 border-ink bg-mist"><img src={`/assets/work/${p.id}.webp`} alt={p.cover} width="1200" height="900" loading="lazy" className="block aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 ease-out-soft motion-safe:group-hover:scale-[1.04]" /></span>
               <span className="block p-5">
                 <span className="display block text-[1.5rem]">{p.name}</span>
                 <span className="mt-1.5 block leading-snug font-semibold text-cobalt">{p.tags.join(", ")}</span>
