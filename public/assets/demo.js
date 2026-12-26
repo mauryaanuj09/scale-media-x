@@ -15,7 +15,7 @@
     return;
   }
 
-  const slug = q.get("id") || decodeURIComponent(location.pathname.split("/").pop());
+  const slug = q.get("id") || location.pathname.split("/").pop();
   let d;
   try { d = await Site.loadDemo(slug); }
   catch (err) {

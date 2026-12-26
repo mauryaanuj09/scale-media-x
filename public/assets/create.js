@@ -139,4 +139,5 @@
       $("#form-err").textContent = err instanceof TypeError ? "No connection. Please check your internet and try again." : err.message;
     }
   });
+  button.disabled = false; // everything above is ready
 })();
