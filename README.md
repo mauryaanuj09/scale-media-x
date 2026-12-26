@@ -72,7 +72,7 @@ Projects ka page `work.html` hai. Uski list `src/work.ts` mein hai.
 1. Client se pehle haan le lo.
 2. Project ka chhota naam (`id`) socho, jaise `solarfix`. Photos isi naam se `public/assets/work/` mein daalo:
    - `solarfix-1.webp`, `solarfix-2.webp`: asli kaam (posters, website ke screenshots). 4 tak achhe lagte hain.
-   - `solarfix.webp`: homepage ka card, 1200 x 900. Sirf tab chahiye jab `home: true` ho. Homepage par 3 projects rakho.
+   - `solarfix.webp`: homepage ka card, 800 x 600. Har photo 100 KB se kam rakho, warna dheere internet par der se dikhegi. Sirf tab chahiye jab `home: true` ho. Homepage par 3 projects rakho.
    - `solarfix-flyer.webp`: hamara flyer, 4:5. Sirf tab chahiye jab `flyer: true` ho.
 3. `src/work.ts` mein ek block copy karke apna text likho:
 
