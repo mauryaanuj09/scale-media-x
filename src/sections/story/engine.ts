@@ -173,7 +173,13 @@ export function startStory(root: HTMLElement, opened: boolean) {
     last = now;
     const y = scrollY, end = storyH;
     flag(nav, "is-away", y > end - H * 0.5);
-    if (y > end + H) { if (playing) { video.pause(); playing = false; } sy = y; return; } // far below: nothing to draw
+    if (y > end + H) { // far below: nothing to draw
+      if (playing) { video.pause(); playing = false; }
+      const got = video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0;
+      if (video.src && !(got >= video.duration - 0.5)) { video.classList.remove("is-ready"); video.removeAttribute("src"); video.load(); } // a half-loaded video would hold up the photos down here
+      sy = y;
+      return;
+    }
     sy = Math.abs(y - sy) > H * 2.5 ? y : mix(sy, y, ease(touch ? 0.4 : 0.28));
 
     const p = Math.max(0, sy / (SPAN * H));
