@@ -1,11 +1,13 @@
 /* Drives the homepage scroll story. React draws the page once; this file moves it.
-   Story progress p runs 0 to 1 over the height of #top (set in story.css):
+   Story progress p = distance scrolled / SPAN screens; #top is as tall as p = 1.36 (set in story.css):
      0    - .08   cards leave the fan and scatter
      .11  - .25   cards open into a wheel
      .23  - .38   the wheel turns
      .34  - .5    the sky grows from a small window
-     .44  - .73   the camera turns, then the view dives into its lens (dark before #ribbon slides in at .735)
-   After that #ribbon moves its line of text sideways. */
+     .44  - .73   the camera turns, then the view dives into its lens
+     .69  - .79   a small blue panel with the first line comes out of the dark lens
+     .81  - .96   the panel grows to fill the screen
+     TURNS        the other lines take its place one by one */
 
 type Pose = [x: number, y: number, rot: number, scale: number, alpha: number];
 type Point = [number, number, number];
@@ -19,6 +21,8 @@ const back = (t: number, s = 1.15) => 1 + (s + 1) * (t - 1) ** 3 + s * (t - 1) *
 const mixPose = (a: Pose, b: Pose, t: number) => a.map((v, i) => mix(v, b[i], t)) as Pose;
 const RAD = Math.PI / 180;
 
+const SPAN = 2.65; // screens of scroll for p = 0 to 1
+const TURNS = [0, 1, 1.12, 1.24]; // p at which each line on the blue panel appears
 const CARDS = 12, FAN = 6, ICONS = 7;
 const RISE = [0.4, 0.5, 0.33, 0.57, 0.63, 0.26]; // when each fan card comes up, seconds after the page opens
 const SCATTER = {
@@ -41,14 +45,14 @@ const spline = (pts: Point[], t: number) => {
 export function startStory(root: HTMLElement, opened: boolean) {
   const q = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-s="${name}"]`)!;
   const all = <T extends HTMLElement>(name: string) => [...root.querySelectorAll<T>(`[data-s="${name}"]`)];
-  const story = q("story"), hero = q("hero"), row = q("row"), plane = q("plane"), process = q("process"), sky = q("sky"), plate = q("plate"), camera = q("camera"), black = q("black"), says = all("say"), ribbon = q("ribbon"), track = q("track"), nav = q("nav"), fold = q("fold");
+  const story = q("story"), hero = q("hero"), row = q("row"), plane = q("plane"), process = q("process"), sky = q("sky"), plate = q("plate"), camera = q("camera"), black = q("black"), says = all("say"), frameEl = q("frame"), turns = all("turn"), nav = q("nav"), fold = q("fold");
   const video = q<HTMLVideoElement>("video");
-  const cards = all("card"), icons = all("icon"), items = all("item");
+  const cards = all("card"), icons = all("icon");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touch = matchMedia("(pointer: coarse)").matches;
 
-  let W = 0, H = 0, tall = false, cw = 0, n = 1, icon = 0, trackW = 0, storyH = 0, ribbonTop = 0, ribbonH = 0;
-  let letters: HTMLElement[] = [], edges: number[] = [], full = 0, rowTop = 0, itemX: number[] = [];
+  let W = 0, H = 0, tall = false, cw = 0, n = 1, icon = 0, storyH = 0;
+  let letters: HTMLElement[] = [], edges: number[] = [], full = 0, rowTop = 0;
 
   const measure = () => {
     W = document.documentElement.clientWidth; H = innerHeight;
@@ -73,9 +77,6 @@ export function startStory(root: HTMLElement, opened: boolean) {
     full = edges[edges.length - 1];
     rowTop = row.offsetHeight / 2;
     storyH = story.offsetHeight;
-    ribbonTop = ribbon.getBoundingClientRect().top + scrollY; ribbonH = ribbon.offsetHeight;
-    trackW = track.scrollWidth;
-    itemX = items.map((el) => { let x = 0, e: HTMLElement | null = el; while (e && e !== track) { x += e.offsetLeft; e = e.offsetParent as HTMLElement | null; } return x; });
   };
 
   /* ---- Card poses ---- */
@@ -170,12 +171,12 @@ export function startStory(root: HTMLElement, opened: boolean) {
     frame = requestAnimationFrame(tick);
     const dt = Math.min(64, now - last), ease = (w: number) => 1 - (1 - w) ** (dt / 16.67);
     last = now;
-    const y = scrollY, end = ribbonTop + ribbonH;
+    const y = scrollY, end = storyH;
     flag(nav, "is-away", y > end - H * 0.5);
     if (y > end + H) { if (playing) { video.pause(); playing = false; } sy = y; return; } // far below: nothing to draw
     sy = Math.abs(y - sy) > H * 2.5 ? y : mix(sy, y, ease(touch ? 0.34 : 0.2));
 
-    const p = clamp(sy / (storyH - H));
+    const p = Math.max(0, sy / (SPAN * H));
     const t = (now - begin) / 1000;
 
     // Hero text leaves with the page and is gone before the process text arrives.
@@ -206,7 +207,7 @@ export function startStory(root: HTMLElement, opened: boolean) {
     // Sky window
     const skyTo = ramp(p, 0.34, 0.5);
     skyShown = Math.abs(skyTo - skyShown) < 0.0005 ? skyTo : mix(skyShown, skyTo, ease(0.3));
-    const see = skyShown > 0.001, e = inOut(skyShown);
+    const see = skyShown > 0.001 && p < 0.76, e = inOut(skyShown);
     sky.style.visibility = see ? "visible" : "hidden";
     if (see) {
       const w0 = W * (tall ? 0.42 : 0.17), h0 = H * (tall ? 0.16 : 0.2), cy = H * (tall ? 0.44 : 0.38), f = 1 - e;
@@ -217,20 +218,26 @@ export function startStory(root: HTMLElement, opened: boolean) {
       camera.style.transform = `translate(-50%,-50%) translateY(${bob.toFixed(1)}px) perspective(900px) rotateY(${yaw.toFixed(2)}deg) scale(${(mix(0.5, 1, e) * (1 + zoom * zoom * 28)).toFixed(3)})`;
       black.style.opacity = ramp(zoom, 0.45, 0.85).toFixed(3);
       says.forEach((el) => (el.style.opacity = (1 - ramp(zoom, 0.02, 0.16)).toFixed(3))); // out of the way before the lens arrives
-    } else black.style.opacity = "0";
+    } else black.style.opacity = p < 0.76 ? "0" : "1"; // once the lens is dark the sky is switched off
     flag(sky, "is-on", skyShown > 0.75);
     if (p > 0.03 && !video.src && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) video.src = video.dataset.src!;
     const play = see && p < 0.74;
     if (video.src && play !== playing) { playing = play; if (play) { video.playbackRate = 0.6; video.play().catch(() => {}); } else video.pause(); }
 
-    // Sideways line
     flag(nav, "is-light", skyShown > 0.93 && +black.style.opacity < 0.5);
-    if (y > ribbonTop - H * 1.2) {
-      const mp = ramp((sy - ribbonTop) / (ribbonH - H), 0.05, 1), // a short pause first, so the opening words can be read
-        x = mix(W * (tall ? 0.08 : 0.06), -(trackW - W * 0.9), mp);
-      track.style.transform = `translate3d(${x.toFixed(1)}px,-50%,0)`;
-      if (y > ribbonTop - H * 0.6) items.forEach((el, i) => { if (itemX[i] + x < W * (tall ? 1.3 : 0.95)) el.classList.add("is-on"); });
+
+    // Blue panel that comes out of the lens, fills the screen and shows one line after another
+    const born = out(ramp(p, 0.69, 0.79)), grow = inOut(ramp(p, 0.81, 0.96));
+    frameEl.style.visibility = born > 0 ? "visible" : "hidden";
+    if (born > 0) {
+      const size = mix(mix(0.04, tall ? 0.72 : 0.5, born), 1, grow);
+      frameEl.style.transform = `scale(${size.toFixed(4)})`;
+      frameEl.style.opacity = ramp(p, 0.69, 0.71).toFixed(3);
+      frameEl.style.borderRadius = `${((20 * (1 - grow)) / size).toFixed(1)}px`;
+      frameEl.style.boxShadow = grow < 1 ? `0 0 0 ${(3 / size).toFixed(1)}px var(--color-yellow)` : "none";
     }
+    flag(frameEl, "is-full", p > 0.93);
+    turns.forEach((el, i) => flag(el, "is-on", p >= TURNS[i] && !(p >= TURNS[i + 1]), `turn${i}`));
   };
 
   // Fetch the camera, sky and small pictures now: the browser skips them while they are hidden, and a quick scroll would show an empty scene.
@@ -241,7 +248,6 @@ export function startStory(root: HTMLElement, opened: boolean) {
   if (calm) {
     cards.forEach((_, i) => { shown[i] = fan(i); drawCard(i); });
     finishIntro();
-    items.forEach((el) => el.classList.add("is-on"));
   } else {
     if (opened) finishIntro();
     frame = requestAnimationFrame(tick);
@@ -249,8 +255,8 @@ export function startStory(root: HTMLElement, opened: boolean) {
   const resize = () => { measure(); if (calm) cards.forEach((_, i) => { shown[i] = fan(i); drawCard(i); }); else if (introDone) finishIntro(); };
   addEventListener("resize", resize);
   document.fonts.ready.then(resize);
-  const watch = new ResizeObserver(resize); // text or fonts changed the length of the sideways line
-  watch.observe(track); watch.observe(fold);
+  const watch = new ResizeObserver(resize); // text or fonts changed the size of the opening
+  watch.observe(fold);
 
   return {
     /** Called when the opening film hands over to the page. */

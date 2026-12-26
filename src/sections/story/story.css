@@ -1,8 +1,6 @@
 /* Homepage scroll story. Sizes (--hfs, --cw ...) are set in engine.ts. */
 .st { --grey: #b9cbff; }
-.st-story { position: relative; height: 365vh; background: var(--color-cobalt); color: #fff; --accent: var(--color-yellow); }          /* longer = slower story */
-.st-ribbon { position: relative; height: 270vh; margin-top: -70vh; /* slides in as soon as the lens turns dark */ background: var(--color-ink); color: #fff; --grey: #93a5e6; }
-.is-tall .st-ribbon { height: 330vh; }
+.st-story { position: relative; height: 460vh; background: var(--color-cobalt); color: #fff; --accent: var(--color-yellow); }          /* 100vh + 2.65 x 1.36 screens, see SPAN in engine.ts */
 .st-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .st-w { display: inline-block; }
 .st b { font-weight: inherit; color: var(--grey); }
@@ -73,26 +71,30 @@
 .st-say.is-last { right: clamp(1.15rem, 4vw, 4.5rem); bottom: calc(var(--n) * 46); text-align: right; }
 .st-black { position: absolute; inset: 0; z-index: 8; background: var(--color-ink); opacity: 0; pointer-events: none; }
 
-/* Sideways line */
-.st-track { position: absolute; top: 50%; left: 0; display: flex; align-items: center; gap: .3em; white-space: nowrap; font-size: var(--mfs); transform: translateY(-50%); will-change: transform; }
-.st-track > * { flex: none; }
-.st-drop { display: inline-block; white-space: pre; }
-.st-drop i { display: inline-block; font-style: normal; white-space: pre; opacity: 0; transform: translateY(.55em) rotate(14deg); transform-origin: 0 100%; }
-.st-drop.is-on i { opacity: 1; transform: none; transition: opacity .35s, transform .35s var(--ease-out-soft); transition-delay: calc(var(--i) * 18ms); }
-.st-bounce { transform: rotate(-14deg) scale(0); }
-.st-bounce.is-on { transform: rotate(var(--r, 0deg)); transition: transform .5s .12s cubic-bezier(.3, 1.5, .5, 1); }
-.st-label { display: inline-block; padding: .28em .62em .32em; border-radius: .16em; color: var(--color-ink); font-size: .42em; letter-spacing: -.01em; box-shadow: 0 .12em .3em rgb(0 0 0 / .35); }
-.st-label.is-small { position: absolute; padding: .32em .6em; font-size: .27em; }
-.st-stack { display: grid; justify-items: start; gap: .1em; }
-.st-start { position: relative; font-size: .78em; }
-.st-start > span { display: block; }
+/* Blue panel that fills the screen, one line at a time */
+.st-frame { position: absolute; inset: 0; z-index: 9; overflow: hidden; visibility: hidden; background: var(--color-cobalt); text-align: center; pointer-events: none; }
+.st-turn { position: absolute; inset: 0; display: grid; place-content: center; padding-inline: 1.15rem; font-size: calc(var(--mfs) * 1.1); line-height: 1.14; opacity: 0; transition: opacity .18s; }
+.st-turn.is-on { opacity: 1; }
+.st-turn.is-big { font-size: calc(var(--mfs) * 1.35); line-height: 1.04; }
+.st-turn.is-long { font-size: calc(var(--mfs) * .9); }
+.st-turn.is-long p { max-width: 17em; text-wrap: balance; }
+.is-tall .st-turn { font-size: min(var(--mfs), 9.4vw); }
+.is-tall .st-turn.is-big { font-size: min(var(--mfs), 10vw); }
+.is-tall .st-turn.is-long { font-size: min(calc(var(--mfs) * .85), 8.4vw); }
+.st-turn:not(.is-on) .st-pop, .st-turn:not(.is-on) .st-tag { transition: opacity 0s .18s, transform 0s .18s, filter 0s .18s; } /* words reset only after the line has faded */
+.st-tag { display: inline-block; padding: .06em .3em .12em; border-radius: .16em; color: var(--color-ink); font-size: .86em; opacity: 0; transform: rotate(-14deg) scale(.2); }
+.is-on .st-tag { opacity: 1; transform: rotate(var(--r)); transition: opacity .15s, transform .5s cubic-bezier(.3, 1.5, .5, 1); transition-delay: calc(var(--i) * .045s); }
+.st-label { position: absolute; padding: .4em .75em .45em; border-radius: .3em; color: var(--color-ink); font-weight: 800; font-size: clamp(.8rem, 1.5vw, 1.35rem); line-height: 1.2; letter-spacing: 0; white-space: nowrap; transform: rotate(-14deg) scale(0); }
+.is-full .st-label { transform: rotate(var(--r)); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); transition-delay: calc(var(--i) * .045s); }
+.st-label.is-a { bottom: calc(100% + 1em); left: 0; }
+.st-label.is-b { bottom: calc(100% + 1.6em); right: 0; }
+.st-label.is-c { top: calc(100% + 1em); right: 12%; }
+.is-tall .st-label { font-size: min(.85rem, 3.3vw); }
+.st-end { display: none; }
 
 /* People who ask for less motion get a normal, short page. */
 .is-calm .st-story { height: 100vh; height: 100svh; }
 .is-calm .st-line > span, .is-calm .st-more { transform: none; opacity: 1; transition: none; }
 .is-calm .st-nav { position: absolute; }
-.is-calm .st-ribbon { height: auto; margin-top: 0; }
-.is-calm .st-ribbon .st-stage { position: static; height: auto; padding: 5rem clamp(1.15rem, 4vw, 4.5rem); }
-.is-calm .st-start { margin-block: 1em; }
-.is-calm .st-track { position: static; flex-wrap: wrap; row-gap: .5em; transform: none; }
+.is-calm .st-end { display: block; padding: 5rem clamp(1.15rem, 4vw, 4.5rem); background: var(--color-cobalt); color: #fff; font-size: calc(var(--mfs) * .7); line-height: 1.2; }
 .st.is-calm * { transition: none; }
