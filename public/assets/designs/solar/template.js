@@ -73,8 +73,8 @@
         <div class="solar-calc">
           <div class="solar-inputs">
             <h2>What would you save?</h2>
-            <label class="solar-range"><span>Monthly electricity bill</span><output data-out="bill">₹6,000</output><input type="range" data-in="bill" min="2000" max="12000" step="500" value="6000"></label>
-            <label class="solar-range"><span>Free roof area</span><output data-out="roof">500 sq ft</output><input type="range" data-in="roof" min="100" max="900" step="50" value="500"></label>
+            <label class="solar-range"><span>Monthly electricity bill</span><output data-out="bill">₹6,000</output><input type="range" aria-label="Monthly electricity bill" data-in="bill" min="2000" max="12000" step="500" value="6000"></label>
+            <label class="solar-range"><span>Free roof area</span><output data-out="roof">500 sq ft</output><input type="range" aria-label="Free roof area" data-in="roof" min="100" max="900" step="50" value="500"></label>
             <div class="solar-tabs" role="group" aria-label="Type of building"><button type="button" data-tab="home" aria-pressed="true">Home</button><button type="button" data-tab="society" aria-pressed="false">Society</button><button type="button" data-tab="factory" aria-pressed="false">Factory</button></div>
           </div>
           <div class="solar-result" aria-live="polite">
