@@ -50,3 +50,15 @@
 .brand-btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--color-ink); }
 .brand-btn:disabled { opacity: .65; }
 .brand-logo, .brand-mark { display: block; width: 100%; height: auto; }
+
+@media (max-width: 359px) { .work-bar { gap: .5rem; } .work-bar .brand-btn { padding-inline: .65rem; } }
+
+/* Projects page. On a large screen each project stays while the next one slides over it. */
+.project-stick { position: relative; }
+@media (min-width: 1024px) and (min-height: 700px) { .project-stick { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; } }
+.project-piece { display: block; width: 100%; overflow: hidden; border: 3px solid var(--color-ink); border-radius: clamp(8px, 1vw, 14px); background: var(--color-paper); box-shadow: 5px 5px 0 var(--color-ink); transition: transform .35s var(--ease-out-soft); }
+.on-dark .project-piece { box-shadow: 5px 5px 0 rgb(0 0 0 / .35); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .project-piece:hover { transform: translateY(-10px) scale(1.03); } }
+.viewer-picture { max-width: 100%; max-height: 100%; border: 3px solid var(--color-ink); border-radius: 10px; object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) { .viewer-picture { animation: viewer-in .35s var(--ease-out-soft); } }
+@keyframes viewer-in { from { opacity: 0; transform: translateY(14px); } }

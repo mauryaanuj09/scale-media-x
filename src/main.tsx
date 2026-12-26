@@ -7,6 +7,7 @@ import { Hero } from "./sections/Hero";
 import { Industries } from "./sections/Industries";
 import { Services } from "./sections/Services";
 import { What } from "./sections/What";
+import { Work } from "./sections/Work";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")!).render(
     <main>
       <What />
       <Services />
+      <Work />
       <Industries />
       <Demo />
     </main>
