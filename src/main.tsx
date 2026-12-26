@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import { jumpToHash } from "./jump";
 import { Contact } from "./sections/Contact";
 import { Demo } from "./sections/Demo";
 import { Hero } from "./sections/Hero";
@@ -23,3 +24,5 @@ createRoot(document.getElementById("root")!).render(
     <Contact />
   </StrictMode>,
 );
+
+jumpToHash();

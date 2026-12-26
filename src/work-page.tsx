@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import { jumpToHash } from "./jump";
 import { Contact } from "./sections/Contact";
 import { Projects, WorkHeader } from "./sections/Projects";
 
@@ -14,10 +15,4 @@ createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 );
 
-// The browser looks for the #project in the address before React has drawn it, so go there once it is on the page.
-const jump = () => {
-  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (el) el.scrollIntoView({ behavior: "instant" });
-  else if (!document.getElementById("projects")) requestAnimationFrame(jump);
-};
-if (location.hash) requestAnimationFrame(jump);
+jumpToHash();
